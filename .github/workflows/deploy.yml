@@ -1,4 +1,4 @@
-name: Deploy Robox V2
+name: Deploy Robox V5
 
 on:
   push:
@@ -25,14 +25,24 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Verify Robox V2
-        run: test -f "roboxv2/index.html"
+      - name: Prepare Robox V5
+        working-directory: RoboxV5
+        run: |
+          set -eu
+          for file in index.html offline/robox.js offline/robox.css manifest.webmanifest RoboxV5.html; do
+            test -s "$file"
+          done
+          mkdir -p ../_site/offline
+          cp index.html manifest.webmanifest RoboxV5.html ../_site/
+          cp offline/robox.js offline/robox.css ../_site/offline/
+          cp -R public/assets ../_site/
+          sed -i 's/ROBOX V3/ROBOX V5/g' ../_site/{index.html,manifest.webmanifest,RoboxV5.html,offline/robox.js}
 
-      - name: Upload Robox V2
+      - name: Upload Robox V5
         uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages
-          path: './roboxv2'
+          path: './_site'
 
   deploy:
     needs: build
