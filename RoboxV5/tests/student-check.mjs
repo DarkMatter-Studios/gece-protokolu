@@ -1,0 +1,31 @@
+import {chromium} from 'playwright';
+import {login} from './student.mjs';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({...(process.platform==='win32'?{channel:'chrome'}:{}),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+ const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(new URL('../dist/RoboxV3.html',import.meta.url).href);
+ await p.waitForSelector('#btn-login:enabled');
+ await p.waitForTimeout(800);
+ if(process.env.ROBOX_SCREEN_DIR)await p.screenshot({path:process.env.ROBOX_SCREEN_DIR+'/login-wide.png'});
+ const prev=await p.evaluate(()=>{const legacy=JSON.stringify({levelIndex:2,highest:2,program:[]});localStorage.setItem('robox.v3.state',legacy);return legacy});
+ await p.reload();
+ await p.uncheck('#use-legacy');
+ await login(p,'0000223454');
+ await p.tap('#skip-intro');
+ assert.equal(await p.evaluate(()=>localStorage.getItem('robox.v3.state')),prev);
+ await p.tap('#btn-home');await p.tap('#switch-student');
+ await login(p,'9900882211');
+ await p.waitForSelector('#log-close');
+ assert.match(await p.innerText('#chapter-pill'),/3\/4/);
+ await p.reload();
+ await login(p,'0000223454');
+ await p.waitForSelector('#log-close');
+ assert.match(await p.innerText('#chapter-pill'),/1\/4/);
+ const data=await p.evaluate(()=>JSON.stringify(localStorage));
+ assert.ok(!data.includes('0000223454')&&!data.includes('9900882211')&&!data.includes('Test Öğrencisi'));
+ assert.deepEqual(errors,[]);
+ console.log('PASS legacy choice, student switch, ID isolation and resume');
+}finally{await browser.close()}

@@ -1,0 +1,1433 @@
+{
+  "language": "tr",
+  "entries": [
+    {
+      "id": "menu_title",
+      "group": "Ana menü",
+      "trigger": "Başlık",
+      "text": "İlk Atış",
+      "source": "index.html"
+    },
+    {
+      "id": "menu_place",
+      "group": "Ana menü",
+      "trigger": "Konum ve kimlik",
+      "text": "SÖKÜM TESİSİ  /  R–04",
+      "source": "index.html"
+    },
+    {
+      "id": "menu_story",
+      "group": "Ana menü",
+      "trigger": "Anlatım",
+      "text": "Fabrika yıllar önce sustu. Hurdanın altında bir gövde kaldı. Kopmuş bir kablodan sıçrayan kıvılcım, göğsündeki son ışığı uyandırıyor.",
+      "source": "index.html"
+    },
+    {
+      "id": "menu_power",
+      "group": "Ana menü",
+      "trigger": "Kayıt yokken",
+      "text": "03.17  /  GÜÇ YOK",
+      "source": "src/main.js"
+    },
+    {
+      "id": "opening_place",
+      "group": "Açılış",
+      "trigger": "Sabit yazı",
+      "text": "R–04  /  SÖKÜM TESİSİ",
+      "source": "index.html"
+    },
+    {
+      "id": "opening_0_cue",
+      "group": "Açılış",
+      "trigger": "0,00–2,55 sn · Sahne yazısı",
+      "text": "03.17   /   HURDA SAHASI",
+      "source": "src/scene/cinema.js"
+    },
+    {
+      "id": "opening_0_line",
+      "group": "Açılış",
+      "trigger": "0,00–2,55 sn · Altyazı",
+      "text": "Söküm tesisi",
+      "source": "src/scene/cinema.js"
+    },
+    {
+      "id": "opening_1_cue",
+      "group": "Açılış",
+      "trigger": "2,55–5,18 sn · Sahne yazısı",
+      "text": "ELEKTRİK ARKI",
+      "source": "src/scene/cinema.js"
+    },
+    {
+      "id": "opening_2_cue",
+      "group": "Açılış",
+      "trigger": "5,18–6,36 sn · Sahne yazısı",
+      "text": "MİNİ NÜKLEER REAKTÖR / BAŞLATILIYOR",
+      "source": "src/scene/cinema.js"
+    },
+    {
+      "id": "opening_3_cue",
+      "group": "Açılış",
+      "trigger": "6,36–9,32 sn · Sahne yazısı",
+      "text": "TAMPON ENERJİ / 1 EB",
+      "source": "src/scene/cinema.js"
+    },
+    {
+      "id": "opening_3_line",
+      "group": "Açılış",
+      "trigger": "6,36–9,32 sn · Altyazı",
+      "text": "İlk Atış",
+      "source": "src/scene/cinema.js"
+    },
+    {
+      "id": "opening_4_cue",
+      "group": "Açılış",
+      "trigger": "9,32–12,80 sn · Sahne yazısı",
+      "text": "R–04   /   İÇ SES",
+      "source": "src/scene/cinema.js"
+    },
+    {
+      "id": "opening_4_line",
+      "group": "Açılış",
+      "trigger": "9,32–12,80 sn · Robox’un iç sesi",
+      "text": "“Bir ses duyuyorum. İçimden geliyor.”",
+      "source": "src/scene/cinema.js"
+    },
+    {
+      "id": "chapter_1_title",
+      "group": "Bölüm 1  /  İlk Atış",
+      "trigger": "Bölüm kaydı",
+      "text": "İlk Atış  /  Hurda sahası  ·  Sol kol",
+      "source": "src/main.js"
+    },
+    {
+      "id": "chapter_1_start",
+      "group": "Bölüm 1  /  İlk Atış",
+      "trigger": "Başlangıç · Robox",
+      "text": "Görüntü bulanık. Göğüs sensörüm hâlâ çalışıyor. Sağ kolumu oynatabiliyorum; sol kolum karşıdaki hurdanın yanında.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_1_hint",
+      "group": "Bölüm 1  /  İlk Atış",
+      "trigger": "İpucu veya tara()",
+      "text": "Üç kez ileriGit() ekle. Işıklı halkada parçaTak() komutunu çalıştır.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_1_end",
+      "group": "Bölüm 1  /  İlk Atış",
+      "trigger": "Montaj sonrası",
+      "text": "Sol kol takıldı",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "chapter_1_record",
+      "group": "Bölüm 1  /  İlk Atış",
+      "trigger": "Kayıt başlığı",
+      "text": "KAYIT 01 / 04 · İlk Atış",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "chapter_1_memory",
+      "group": "Bölüm 1  /  İlk Atış",
+      "trigger": "Hafıza kaydı · Robox",
+      "text": "Avucumdaki yağı siliyorum. Altında bir kod var: R–04. Adım bu mu?",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_2_title",
+      "group": "Bölüm 2  /  Kilitli Hat",
+      "trigger": "Bölüm kaydı",
+      "text": "Kilitli Hat  /  Eski trafo odası  ·  Sol bacak",
+      "source": "src/main.js"
+    },
+    {
+      "id": "chapter_2_start",
+      "group": "Bölüm 2  /  Kilitli Hat",
+      "trigger": "Başlangıç · Robox",
+      "text": "İki kolum da çalışıyor. Röleyi çevirebilirim. Kapının ötesinden bir sinyal geliyor. Sol bacağım orada.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_2_hint",
+      "group": "Bölüm 2  /  Kilitli Hat",
+      "trigger": "İpucu veya tara()",
+      "text": "İki kez ileriGit(), ardından güçVer() kullan. Bir adım ilerle, kapıAç() komutunu ver. Üç adım daha at ve parçaTak() kullan.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_2_end",
+      "group": "Bölüm 2  /  Kilitli Hat",
+      "trigger": "Montaj sonrası",
+      "text": "Sol bacak takıldı",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "chapter_2_record",
+      "group": "Bölüm 2  /  Kilitli Hat",
+      "trigger": "Kayıt başlığı",
+      "text": "KAYIT 02 / 04 · Kilitli Hat",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "chapter_2_memory",
+      "group": "Bölüm 2  /  Kilitli Hat",
+      "trigger": "Hafıza kaydı · Robox",
+      "text": "Ayağım yere değince bir ses geri geliyor: “Dengeni bulana kadar elini bırakmayacağım.” O eli hatırlamıyorum. Sesini hatırlıyorum.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_3_title",
+      "group": "Bölüm 3  /  Pres",
+      "trigger": "Bölüm kaydı",
+      "text": "Pres  /  Söküm hattı  ·  Sağ bacak",
+      "source": "src/main.js"
+    },
+    {
+      "id": "chapter_3_start",
+      "group": "Bölüm 3  /  Pres",
+      "trigger": "Başlangıç · Robox",
+      "text": "Sağ bacağım presin arkasında. Sandık geçidi kapatmış. Onu itip presin durmasını beklemeliyim.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_3_hint",
+      "group": "Bölüm 3  /  Pres",
+      "trigger": "İpucu veya tara()",
+      "text": "Bir adım ilerle ve iki kez it() kullan. y += 1 ile güneye in. bekle() ile presin kalkmasını bekle. Bir kare güneye ve iki kare doğuya git.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_3_end",
+      "group": "Bölüm 3  /  Pres",
+      "trigger": "Montaj sonrası",
+      "text": "Sağ bacak takıldı",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "chapter_3_record",
+      "group": "Bölüm 3  /  Pres",
+      "trigger": "Kayıt başlığı",
+      "text": "KAYIT 03 / 04 · Pres",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "chapter_3_memory",
+      "group": "Bölüm 3  /  Pres",
+      "trigger": "Hafıza kaydı · Robox",
+      "text": "Zeminin titreşimini tanıyorum. Burada daha önce yürüdüm. Düşmekten korkmuştum. Koridorun sonunda bir ayna vardı.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_4_title",
+      "group": "Bölüm 4  /  Ayna",
+      "trigger": "Bölüm kaydı",
+      "text": "Ayna  /  Montaj salonu  ·  Kafa modülü",
+      "source": "src/main.js"
+    },
+    {
+      "id": "chapter_4_start",
+      "group": "Bölüm 4  /  Ayna",
+      "trigger": "Başlangıç · Robox",
+      "text": "Ayna hâlâ burada. Göğüs sensörüm bana başsız bir gövde gösteriyor. Son parçam ileride. Onu takınca bu görüntü tamamlanacak.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_4_hint",
+      "group": "Bölüm 4  /  Ayna",
+      "trigger": "İpucu veya tara()",
+      "text": "İki kare doğuya git. Presin önünde bekle(). Alt koridora in, sağa ilerle ve y += -1 ile kuzeye çık.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "chapter_4_end",
+      "group": "Bölüm 4  /  Ayna",
+      "trigger": "Montaj sonrası",
+      "text": "Kişisel hafıza tamamlandı",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "chapter_4_record",
+      "group": "Bölüm 4  /  Ayna",
+      "trigger": "Kayıt başlığı",
+      "text": "KAYIT 04 / 04 · Ayna",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "chapter_4_memory",
+      "group": "Bölüm 4  /  Ayna",
+      "trigger": "Hafıza kaydı · Robox",
+      "text": "Hatırlıyorum. Usta diz çökmüş, ilk adımımı bekliyordu. Bana Robox adını o verdi. Sonra sirenler başladı. Beni neden söktüğünü de hatırlıyorum. Arka tesise dönmeliyim.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_1",
+      "group": "Robox  /  Blok uyarıları",
+      "trigger": "Geçersiz koordinat",
+      "text": "Koordinat işlemi için -1 veya 1 kullan.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_2",
+      "group": "Robox  /  Hareket ve etkileşim",
+      "trigger": "Yol kapalı",
+      "text": "Yol kapalı. Burada durdum. Yönümü veya zamanlamayı değiştirelim.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_3",
+      "group": "Robox  /  Hareket ve etkileşim",
+      "trigger": "Röleye uzaktan güç verme",
+      "text": "Enerji rölesinin üzerinde olmalıyım.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_4",
+      "group": "Robox  /  Hareket ve etkileşim",
+      "trigger": "Kapı açılamıyor",
+      "text": "Önümde bir kapı ve rölede enerji olmalı.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_5",
+      "group": "Robox  /  Hareket ve etkileşim",
+      "trigger": "Sandığı tutamıyor",
+      "text": "İki kolum ve önümde bir sandık gerekli.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_6",
+      "group": "Robox  /  Hareket ve etkileşim",
+      "trigger": "Sandığı itemiyor",
+      "text": "Sandığın arkasında yer yok.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_7",
+      "group": "Robox  /  Hareket ve etkileşim",
+      "trigger": "Sandığı çekemiyor",
+      "text": "Arkam dolu.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_8",
+      "group": "Robox  /  Hareket ve etkileşim",
+      "trigger": "Parçanın uzağında montaj",
+      "text": "Sinyal burada zayıf. Parçanın üzerine gelmeliyim.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_9",
+      "group": "Robox  /  Hareket ve etkileşim",
+      "trigger": "Anten onarımı",
+      "text": "Anten için röleden enerji ve çıkışa bağlantı gerekiyor.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_10",
+      "group": "Robox  /  Blok uyarıları",
+      "trigger": "İç içe blok sınırı",
+      "text": "En fazla sekiz kat iç içe blok kullanabilirsin.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_11",
+      "group": "Robox  /  Blok uyarıları",
+      "trigger": "Geçersiz blok",
+      "text": "Bilinmeyen blok.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_12",
+      "group": "Robox  /  Blok uyarıları",
+      "trigger": "Bağlantısız dal",
+      "text": "Bu dalı bir eğer bloğuna bağla.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_13",
+      "group": "Robox  /  Blok uyarıları",
+      "trigger": "Eksik sensör",
+      "text": "Koşul yuvasına bir sensör yerleştir.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_14",
+      "group": "Robox  /  Blok uyarıları",
+      "trigger": "Eksik tekrar sayısı",
+      "text": "Döngüye bir tekrar sayısı yerleştir.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "error_15",
+      "group": "Robox  /  Blok uyarıları",
+      "trigger": "Boş kontrol bloğu",
+      "text": "Kontrol bloğunun içine bir komut yerleştir.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "axis_x",
+      "group": "Robox  /  Blok uyarıları",
+      "trigger": "Eksik veya geçersiz adım",
+      "text": "x += yuvasına -1 veya 1 bloğunu yerleştir.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "axis_y",
+      "group": "Robox  /  Blok uyarıları",
+      "trigger": "Eksik veya geçersiz adım",
+      "text": "y += yuvasına -1 veya 1 bloğunu yerleştir.",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "power_limit",
+      "group": "Reaktör",
+      "trigger": "Yuva kalmadığında",
+      "text": "Modül sınırı doldu.",
+      "source": "src/core/reactor.js"
+    },
+    {
+      "id": "power_wait",
+      "group": "Reaktör",
+      "trigger": "Şarj beklerken",
+      "text": "Şarj bekleniyor · {saniye} sn",
+      "source": "src/main.js"
+    },
+    {
+      "id": "power_ready",
+      "group": "Reaktör",
+      "trigger": "Şarj tamamlandığında",
+      "text": "Enerji hazır. Devam ediyorum.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "lesson_1_title",
+      "group": "Blok dersi  /  Adım 1 · Koordinat",
+      "trigger": "Başlık",
+      "text": "Adım 1 · Koordinat",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_1_intro",
+      "group": "Blok dersi  /  Adım 1 · Koordinat",
+      "trigger": "Ders başı veya ipucu",
+      "text": "Hareket’ten x += bloğunu ekle. Sayı’dan 1 bloğunu alıp x yuvasına bağla. x sağa, y aşağı doğru artar.",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_1_done",
+      "group": "Blok dersi  /  Adım 1 · Koordinat",
+      "trigger": "Başarı",
+      "text": "Hareket bağlantısı kuruldu!",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_2_title",
+      "group": "Blok dersi  /  Adım 2 · Sıralama",
+      "trigger": "Başlık",
+      "text": "Adım 2 · Sıralama",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_2_intro",
+      "group": "Blok dersi  /  Adım 2 · Sıralama",
+      "trigger": "Ders başı veya ipucu",
+      "text": "İki x += bloğu ekle. İkisinin de sayı yuvasına 1 bağla. Program sonunda x = 3 olmalı.",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_2_done",
+      "group": "Blok dersi  /  Adım 2 · Sıralama",
+      "trigger": "Başarı",
+      "text": "Artık komutları sıraya koyabiliyoruz!",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_3_title",
+      "group": "Blok dersi  /  Adım 3 · Koşul",
+      "trigger": "Başlık",
+      "text": "Adım 3 · Koşul",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_3_intro",
+      "group": "Blok dersi  /  Adım 3 · Koşul",
+      "trigger": "Ders başı veya ipucu",
+      "text": "eğer bloğuna doğuBoşMu() sensörünü bağla. Gövdeye x +=, onun sayı yuvasına 1 ekle.",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_3_done",
+      "group": "Blok dersi  /  Adım 3 · Koşul",
+      "trigger": "Başarı",
+      "text": "Sensörüm karar verdi. Yol açıkken ilerledim!",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_4_title",
+      "group": "Blok dersi  /  Adım 4 · eğer / değilse eğer / değilse",
+      "trigger": "Başlık",
+      "text": "Adım 4 · eğer / değilse eğer / değilse",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_4_intro",
+      "group": "Blok dersi  /  Adım 4 · eğer / değilse eğer / değilse",
+      "trigger": "Ders başı veya ipucu",
+      "text": "eğer (kuzeyBoşMu()) gövdesine y += -1 koy. Altına değilse eğer (güneyBoşMu()) ekle ve gövdesinde y += 1 kur. Son değilse dalına solaDön() bağla.",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_4_done",
+      "group": "Blok dersi  /  Adım 4 · eğer / değilse eğer / değilse",
+      "trigger": "Başarı",
+      "text": "Kuzey kapalıydı. Güney açık olduğu için yalnızca y += 1 çalıştı!",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_5_title",
+      "group": "Blok dersi  /  Adım 5 · Döngü",
+      "trigger": "Başlık",
+      "text": "Adım 5 · Döngü",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_5_intro",
+      "group": "Blok dersi  /  Adım 5 · Döngü",
+      "trigger": "Ders başı veya ipucu",
+      "text": "tekrarla bloğunun sınırına 3 bağla. Gövdeye x += 1 kur. Döngü sonunda x = 4 olmalı.",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "lesson_5_done",
+      "group": "Blok dersi  /  Adım 5 · Döngü",
+      "trigger": "Başarı",
+      "text": "Üç adımı tek döngüye sığdırdın. Şimdi birlikte yolumuzu bulabiliriz!",
+      "source": "src/core/training.js"
+    },
+    {
+      "id": "feedback_01",
+      "group": "Kod paneli",
+      "trigger": "Durum bildirimi",
+      "text": "Kaldığın yerden devam ediyorsun. Yeni bir komut ekle.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "feedback_02",
+      "group": "Kod paneli",
+      "trigger": "Durum bildirimi",
+      "text": "Blokları yerleştirip Çalıştır düğmesine bas.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "feedback_03",
+      "group": "Kod paneli",
+      "trigger": "Durum bildirimi",
+      "text": "Blok dersi: blokları yerleştir ve çalıştır.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "feedback_04",
+      "group": "Kod paneli",
+      "trigger": "Durum bildirimi",
+      "text": "Önce çalışma alanına en az bir blok ekle.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "feedback_05",
+      "group": "Kod paneli",
+      "trigger": "Durum bildirimi",
+      "text": "700 adım sınırına ulaşıldı. Döngüleri kısalt.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "feedback_06",
+      "group": "Kod paneli",
+      "trigger": "Durum bildirimi",
+      "text": "Hedefe henüz ulaşmadı. Blokları kontrol edip tekrar dene.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "feedback_07",
+      "group": "Kod paneli",
+      "trigger": "Durum bildirimi",
+      "text": "Konum korundu. Yeni veya değiştirdiğin komutlarla devam et.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "feedback_08",
+      "group": "Kod paneli",
+      "trigger": "Durum bildirimi",
+      "text": "Tüm komutlar işlendi. Komut ekle veya Başa dön.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "feedback_09",
+      "group": "Kod paneli",
+      "trigger": "Durum bildirimi",
+      "text": "Durduruldu. Konum ve işlenen komutlar korundu.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "feedback_10",
+      "group": "Kod paneli",
+      "trigger": "Durum bildirimi",
+      "text": "Bölüm başa alındı. Blokların korundu.",
+      "source": "src/main.js"
+    },
+    {
+      "id": "workshop_01",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "MODÜL TESTİ",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "workshop_02",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "Sökmek için seç",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "workshop_03",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "Sağ kol",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "workshop_04",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "Sağ bacak",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "workshop_05",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "Kafa",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "workshop_06",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "Sol bacak",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "workshop_07",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "Sol kol",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "workshop_08",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "{parça} · sökülüyor",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "workshop_09",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "{parça} · takmak için seç",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "workshop_10",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "{parça} · takılıyor",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "workshop_11",
+      "group": "Bakım tezgâhı",
+      "trigger": "Ekran metni",
+      "text": "{parça} · kilitlendi",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_01",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "ROBOX³",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_02",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Model yükleniyor…",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_03",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Robox modeli yüklenemedi.",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_04",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Kayıt hazır • Bölüm {bölüm}/4",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_05",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "▷ Açılışı izle",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_06",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Devam et (Bölüm {bölüm})",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_07",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Yeni oyun",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_08",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Bölümler",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_09",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Ayarlar",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_10",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Atla »",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_11",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Mevcut program ve bölüm ilerlemesi sıfırlanacak.",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_12",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Vazgeç",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "ui_13",
+      "group": "Ana ekran ve kayıt",
+      "trigger": "Ekran metni",
+      "text": "Baştan başla",
+      "source": "index.html · src/main.js"
+    },
+    {
+      "id": "status_01",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "ROBOX",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_02",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "ROBOX • {bölüm adı}",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_03",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "Hedef: {parça} ({yer})",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_04",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "İpucu",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_05",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "Blok Dersi",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_06",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "Göreve Dön",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_07",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "BLOK DERSİ",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_08",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "Ders {adım}/5",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_09",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "Bölüm {bölüm}/4",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_10",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "⚡ {enerji} / {kapasite} EB",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_11",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "Modül {takılı}/{sınır}",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "status_12",
+      "group": "Görev ve durum",
+      "trigger": "Ekran metni",
+      "text": "Sonraki Ders",
+      "source": "src/main.js · src/ui/assistant.js"
+    },
+    {
+      "id": "panel_01",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Çalıştır",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_02",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Adımla",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_03",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Durdur",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_04",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "1×",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_05",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "2×",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_06",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "↺ Başa dön",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_07",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "{sayı} blok",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_08",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Geri al",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_09",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Yinele",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_10",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Temizle",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_11",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Blok seçip yuvaya dokun veya sürükle.",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_12",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Hareket",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_13",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "İşlem",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_14",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Kontrol",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_15",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Sensör",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_16",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Sayı",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_17",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "+ Komut ekle",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_18",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "+ İçine komut ekle",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_19",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "+ İlk komutu ekle",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_20",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "sensör?",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_21",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "sayı?",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_22",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Atlandı",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_23",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Doğru",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_24",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "Yanlış",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "panel_25",
+      "group": "Kod paneli ve araçlar",
+      "trigger": "Ekran metni",
+      "text": "{tur} / {tekrar}",
+      "source": "index.html · src/ui/editor.js · src/core/engine.js"
+    },
+    {
+      "id": "flow_01",
+      "group": "Kontrol blokları",
+      "trigger": "Ekran metni",
+      "text": "eğer",
+      "source": "src/ui/editor.js"
+    },
+    {
+      "id": "flow_02",
+      "group": "Kontrol blokları",
+      "trigger": "Ekran metni",
+      "text": "değilse eğer",
+      "source": "src/ui/editor.js"
+    },
+    {
+      "id": "flow_03",
+      "group": "Kontrol blokları",
+      "trigger": "Ekran metni",
+      "text": "değilse",
+      "source": "src/ui/editor.js"
+    },
+    {
+      "id": "flow_04",
+      "group": "Kontrol blokları",
+      "trigger": "Ekran metni",
+      "text": "tekrarla",
+      "source": "src/ui/editor.js"
+    },
+    {
+      "id": "action_x",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "x +=",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_y",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "y +=",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_go",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "ileriGit()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_back",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "geriGit()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_right",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "sağaDön()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_left",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "solaDön()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_wait",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "bekle()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_scan",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "tara()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_collect",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "parçaTak()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_power",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "güçVer()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_open",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "kapıAç()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_push",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "it()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_pull",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "çek()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_interact",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "etkileş()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "action_repair",
+      "group": "Komutlar",
+      "trigger": "Blok etiketi",
+      "text": "antenOnar()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_ahead",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "önBoşMu()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_rightFree",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "sağBoşMu()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_leftFree",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "solBoşMu()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_eastFree",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "doğuBoşMu()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_westFree",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "batıBoşMu()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_southFree",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "güneyBoşMu()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_northFree",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "kuzeyBoşMu()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_wall",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "önKapalıMı()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_part",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "parçadaMı()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_door",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "kapıAçıkMı()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_energy",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "güçVarMı()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_danger",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "presAktifMi()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_object",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "sandıkVarMı()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "sensor_goal",
+      "group": "Sensörler",
+      "trigger": "Blok etiketi",
+      "text": "hedefteMi()",
+      "source": "src/core/engine.js"
+    },
+    {
+      "id": "modal_01",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "Açık olan bölümlerden birini seçip doğrudan başlayabilirsin.",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_02",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "{sıra}. {bölüm adı}",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_03",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "{yer} • {parça}",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_04",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "AÇIK",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_05",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "KİLİTLİ",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_06",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "Kapat",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_07",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "Sonraki Bölüm",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_08",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "Ana menü",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_09",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "Onarım",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_10",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "Program",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_11",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "Komut",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_12",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "Döngü",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_13",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "Koşul",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "modal_14",
+      "group": "Bölüm seçimi ve sonuçlar",
+      "trigger": "Ekran metni",
+      "text": "Başarı",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "options_01",
+      "group": "Ayarlar",
+      "trigger": "Ekran metni",
+      "text": "Ses Kanalları",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "options_02",
+      "group": "Ayarlar",
+      "trigger": "Ekran metni",
+      "text": "Genel Ses",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "options_03",
+      "group": "Ayarlar",
+      "trigger": "Ekran metni",
+      "text": "Müzik",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "options_04",
+      "group": "Ayarlar",
+      "trigger": "Ekran metni",
+      "text": "Blok ve Dünya Efektleri",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "options_05",
+      "group": "Ayarlar",
+      "trigger": "Ekran metni",
+      "text": "Arayüz Sesleri",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "options_06",
+      "group": "Ayarlar",
+      "trigger": "Ekran metni",
+      "text": "Bölüm Seçimini Aç",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "options_07",
+      "group": "Ayarlar",
+      "trigger": "Ekran metni",
+      "text": "Kaydı Sıfırla",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "options_08",
+      "group": "Ayarlar",
+      "trigger": "Ekran metni",
+      "text": "Tamam",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "options_09",
+      "group": "Ayarlar",
+      "trigger": "Ekran metni",
+      "text": "Tüm bölüm ilerlemen ve kayıtlı kodların silinecek. Emin misin?",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "options_10",
+      "group": "Ayarlar",
+      "trigger": "Ekran metni",
+      "text": "Evet, Sıfırla",
+      "source": "src/ui/modals.js"
+    },
+    {
+      "id": "tools_01",
+      "group": "Araç ipuçları",
+      "trigger": "Ekran metni",
+      "text": "Ana Menü",
+      "source": "index.html"
+    },
+    {
+      "id": "tools_02",
+      "group": "Araç ipuçları",
+      "trigger": "Ekran metni",
+      "text": "Kamerayı sıfırla",
+      "source": "index.html"
+    },
+    {
+      "id": "tools_03",
+      "group": "Araç ipuçları",
+      "trigger": "Ekran metni",
+      "text": "Sesi aç veya kapat",
+      "source": "index.html"
+    },
+    {
+      "id": "tools_04",
+      "group": "Araç ipuçları",
+      "trigger": "Ekran metni",
+      "text": "Blokları koruyarak bölümü başa al",
+      "source": "index.html"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {PerspectiveCamera,Vector3} from 'three';
+import {rotateOrbit,follow} from '../src/field/orbit.js';
+import {checkpoint} from '../src/field/checkpoints.js';
+import {step} from '../src/field/state.js';
+const cam=new PerspectiveCamera(51,16/9,.05,460);
+const s=checkpoint('frontier');
+const tick=(n,input={})=>{for(let i=0;i<n;i++)step(s,1/60,input,()=>{});};
+tick(1,{jet:true});tick(60);assert.ok(s.jet&&s.height>4);
+tick(90,{lift:1});tick(65);
+const peak=s.height;
+tick(20);assert.ok(Math.abs(peak-s.height)<.001&&peak>17);
+let last=null,top=0,bottom=0;
+for(let i=0;i<=720;i++){
+ const look=new Vector3(s.x,s.height+.84,s.z),p=new Vector3();
+ follow(s,cam,p,look,()=>0,true,false);
+ cam.position.copy(p);cam.lookAt(look);
+ const lens=cam.getWorldDirection(new Vector3());
+ assert.ok([lens.x,lens.y,lens.z].every(Number.isFinite));
+ if(last)assert.ok(cam.quaternion.angleTo(last)<.025,'jump at pole '+i);
+ last=cam.quaternion.clone();
+ top=Math.max(top,p.y-look.y);bottom=Math.min(bottom,p.y-look.y);
+ assert.ok(lens.x*Math.sin(s.cam)+lens.z*Math.cos(s.cam)<=.0001);
+ rotateOrbit(s,Math.PI/180,Math.PI/360);
+}
+assert.ok(top>6&&bottom< -6);
+tick(45,{lift:-1});assert.ok(s.height<peak-5);
+tick(1,{skycut:true});tick(136);assert.ok(s.jet&&s.height>5&&s.fuel<40);
+tick(1,{jet:true});tick(100);
+assert.ok(!s.jet&&s.height===0);
+console.log('PASS continuous orbit through both poles, camera aim, flight controls, casting and landing');

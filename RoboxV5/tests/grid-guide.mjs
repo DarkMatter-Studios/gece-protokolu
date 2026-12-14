@@ -1,0 +1,54 @@
+import {chromium} from 'playwright';
+import {login} from './student.mjs';
+import {programs,fixed} from './assembly.mjs';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({...(process.platform==='win32'?{channel:'chrome'}:{}),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const errors=[];
+try{
+ const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ p.setDefaultTimeout(45000);
+ p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
+ const shot=async n=>{if(process.env.ROBOX_SCREEN_DIR)await p.screenshot({path:process.env.ROBOX_SCREEN_DIR+'/grid-'+n+'.png'});};
+ await p.goto(new URL('../dist/RoboxV3.html',import.meta.url).href);
+ const seed=async (levelIndex,program)=>{
+   await p.evaluate(o=>localStorage.setItem('robox.v3.state',JSON.stringify(o)),{levelIndex,program});
+   await p.reload();await login(p);await p.waitForSelector('#log:not([hidden])');
+   await p.waitForTimeout(580);
+ };
+ await seed(3,programs[3]);
+ await shot('phone');
+ await p.tap('#log-close');
+ await p.tap('#grid-tests button');
+ await p.waitForSelector('#grid-report[open]');
+ assert.equal(await p.locator('#grid-report section [data-pass=true]').count(),3);
+ await shot('report');
+ await p.tap('#grid-close');
+ await p.setViewportSize({width:844,height:390});
+ await p.waitForTimeout(820);
+ await shot('landscape');
+ const compass=p.locator('#grid-compass');
+ assert.equal(await compass.locator('span').count(),4);
+ assert.ok((await compass.innerText()).includes('Kuzey'));
+ const heading=()=>p.locator('#grid-compass .axes').getAttribute('transform');
+ const before=await heading();
+ await p.mouse.move(195,160);await p.mouse.down();
+ await p.mouse.move(265,160,{steps:5});await p.mouse.up();await p.waitForTimeout(370);
+ assert.notEqual(await heading(),before);
+ await p.setViewportSize({width:390,height:844});
+ await seed(2,fixed);
+ await p.tap('#btn-speed');await p.tap('#btn-run');
+ await p.waitForSelector('#grid-report[open]');
+ await p.tap('#grid-hint');await shot('failed');
+ const world=await p.evaluate(()=>JSON.parse(localStorage.getItem('robox.v3.state')).world);
+ assert.ok(!world.done&&world.x===6&&world.y===3);
+ await p.evaluate(program=>{
+   const s=JSON.parse(localStorage.getItem('robox.v3.state'));
+   localStorage.setItem('robox.v3.state',JSON.stringify({...s,program}));
+ },programs[2]);
+ await p.reload();await login(p);await p.waitForSelector('#log:not([hidden])');await p.tap('#btn-run');
+ await p.waitForSelector('dialog[data-modal-id=welcome][open],dialog[data-modal-id=victory][open]');
+ const end=await p.evaluate(()=>JSON.parse(localStorage.getItem('robox.v3.state')).world);
+ assert.ok(end.done&&end.t===world.t+1);
+ assert.deepEqual(errors,[]);
+ console.log('PASS phone guide, landscape camera orbit, test report, refusal of fixed route, completion in place');
+}finally{await browser.close()}

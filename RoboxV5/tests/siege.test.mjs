@@ -1,0 +1,162 @@
+import assert from 'node:assert/strict';
+import {checkpoint} from '../src/field/checkpoints.js';
+import {startSiege,population} from '../src/field/siege.js';
+import {applyProgram,step,valid,recover} from '../src/field/state.js';
+import {jobs} from '../src/field/program.js';
+let s=checkpoint('siege');
+const events=[];
+const simulate=(n,input={})=>{for(let i=0;i<n;i++)step(s,1/60,i===0?input:{},kind=>events.push(kind));};
+assert.ok(applyProgram(s,'uplink',jobs.uplink.solution));
+simulate(112);assert.equal(s.foes.length,1);
+simulate(42,{skycut:true});assert.equal(s.siege.wave,2);
+assert.equal(s.fuel,45);
+simulate(210);assert.equal(s.foes.length,2);
+s.hp=35;
+simulate(1,{heal:true});assert.equal(s.hp,73);assert.ok(s.fuel<45);
+const saved=s.fuel;simulate(185);assert.ok(s.fuel>saved);
+simulate(55,{jet:true});assert.ok(s.jet&&s.height>3);
+simulate(1,{jet:true});assert.ok(!s.jet);
+recover(s);assert.equal(s.siege.wave,2);
+for(let w=1;w<=999;w++){
+ startSiege(s,w);
+ s.ultimate=null;simulate(100);
+ const actual=s.foes.reduce((n,f)=>n+BigInt(f.count),0n);
+ assert.equal(actual.toString(),population(w));
+ if(w>1)assert.equal(actual,BigInt(population(w-1))*2n);
+ assert.ok(s.foes.length<=10);
+ s=JSON.parse(JSON.stringify(s));assert.ok(valid(s));
+ simulate(40,{quake:true});
+ assert.equal(s.foes.length,0);
+ assert.equal(s.siege.wave,Math.min(w+1,999));
+}
+assert.equal(s.siege.complete,true);
+assert.equal(events.filter(k=>k==='rescued').length,1);
+for(const [t,number] of [[54,1],[105,3],[145,10]]){
+ s=checkpoint('frontier');
+ for(let i=0;i<t;i++)step(s,1/60,{hold:true},()=>{});
+ simulate(19);
+ assert.equal(s.bolas.length,number);
+}
+console.log('PASS 999 exact wave populations, JSON restore, heal, jet, both ultimates, 3 charge levels');
+
+for(const [action,kind] of [['quake','quake'],['skycut','skycut']]){
+ s=checkpoint('frontier');simulate(36,{[action]:true});
+ assert.equal(s.scars[0]?.kind,kind);
+ s=JSON.parse(JSON.stringify(s));simulate(594);
+ assert.equal(s.scars.length,1);simulate(93);
+ assert.equal(s.scars.length,1);simulate(95);
+ assert.equal(s.scars.length,0);
+}
+console.log('PASS 10-second terrain scars + 3-second recovery after reload');
+
+import {upgrade,isWar,warTime,ultimateCost,cutRange} from '../src/field/upgrades.js';
+import {surface} from '../src/field/fault.js';
+s=checkpoint('frontier');s.fuel=0;
+simulate(1,{war:true,quake:true});
+assert.ok(isWar(s)&&s.ultimate.kind==='quake');
+const end=s.warEnd,ready=s.warReady;
+assert.equal(end-s.time,120);assert.equal(ready-end,300);
+simulate(100,{skycut:true});simulate(20);
+assert.equal(s.ultimate.kind,'skycut');
+assert.ok(s.fuel<1);
+s=JSON.parse(JSON.stringify(s));
+recover(s);assert.equal(s.warEnd,end);
+s.time=end-.025;simulate(1,{war:true});assert.ok(isWar(s));
+simulate(1,{war:true});assert.ok(!isWar(s));assert.equal(s.warReady,ready);
+s.fuel=0;simulate(1,{quake:true});assert.equal(s.ultimate,null);
+s.time=ready-.035;simulate(2,{war:true});assert.ok(!isWar(s));
+simulate(1,{war:true});assert.ok(isWar(s));
+for(let i=0;i<1500;i++)step(s,1/60,{quake:i%236<118,skycut:i%236>=118},()=>{});
+assert.ok(s.scars.length>=6&&s.scars.length<=8);
+assert.ok(s.fuel<5);
+const hole={kind:'quake',x:0,z:0,front:700,amount:1};
+assert.equal(surface([hole,hole],0,0),-3.35);
+assert.ok(surface([hole],12,0)>.7);
+assert.equal(surface([hole],16,0),0);
+console.log('PASS free chained ultimates, 120s overload, 300s cooldown, bounded craters');
+
+s=checkpoint('siege');startSiege(s,5);s.cam=.62;
+simulate(100);
+assert.equal(s.cam,.62);
+s.x=43;s.z=-164;simulate(2);
+assert.ok(s.foes.every(f=>Math.hypot(f.x-s.x,f.z-s.z)<22));
+assert.ok(s.x>7&&s.z> -252);
+simulate(42,{quake:true});
+assert.equal(s.cam,.62);assert.equal(s.siege.reward,'robot');
+const paused=s.time;simulate(90);assert.equal(s.time,paused);
+assert.equal(upgrade(s,'war'),false);assert.ok(upgrade(s,'hull'));
+assert.equal(s.hp,110);assert.ok(!upgrade(s,'blade'));
+recover(s);assert.equal(s.hp,110);
+startSiege(s,20);simulate(100);simulate(42,{war:true,quake:true});
+assert.equal(s.siege.reward,'robot');
+assert.ok(upgrade(s,'blade'));assert.equal(s.siege.reward,'advanced');
+s=JSON.parse(JSON.stringify(s));
+assert.ok(valid(s));const prevEnd=s.warEnd;
+for(const k of ['skycut','quake']){
+ const copy=structuredClone(s);
+ assert.ok(upgrade(copy,k));assert.ok(ultimateCost(copy,k)<ultimateCost(s,k));
+ if(k==='skycut')assert.ok(cutRange(copy)>cutRange(s));
+}
+assert.ok(upgrade(s,'war'));assert.equal(warTime(s),135);assert.equal(s.warEnd,prevEnd+15);
+assert.equal(s.warReady,s.warEnd+300);assert.equal(s.siege.wave,21);
+assert.equal(s.siege.reward,null);
+simulate(220);assert.equal(s.foes.length,10);
+assert.ok(new Set(s.foes.map(f=>f.type)).size>=7);
+console.log('PASS roaming siege, steady heading, 5/20 wave choices and save/resume');
+
+import {scars} from '../src/field/fault.js';
+import {Scene} from 'three';
+const drawScars=scars(new Scene());
+const repeat={kind:'skycut',x:0,z:-52,yaw:0,at:0};
+const testState={scars:[repeat,{...repeat,at:2}],time:2.1};
+const first=drawScars(testState);
+assert.equal(first.length,1);assert.equal(first[0].amount,1);
+testState.time=13.5;
+const healing=drawScars(testState)[0];
+assert.equal(healing.amount,.5);
+testState.time=15;
+assert.equal(drawScars(testState)[0].amount,0);
+s=checkpoint('siege');startSiege(s,1);s.jet=true;
+for(let i=0;i<180;i++)step(s,1/60,{mx:1},()=>{});
+assert.ok(s.x>20&&s.siege.wave===1);
+for(let i=0;i<125;i++)step(s,1/60,{mz:1},()=>{});
+assert.ok(s.z> -250&&s.foes.length===1);
+assert.ok(Math.hypot(s.x-s.foes[0].x,s.z-s.foes[0].z)<38);
+console.log('PASS repeated cuts merge and recover, live pursuit outside both old boundaries');
+
+import {RunControl} from '../src/field/moves.js';
+const shift=new RunControl();
+shift.press('ShiftRight',0);assert.equal(shift.running(179),false);
+assert.ok(shift.release('ShiftRight',179));
+shift.press('ShiftLeft',1000);shift.press('ShiftLeft',1140);
+assert.ok(shift.running(1180));assert.ok(!shift.release('ShiftLeft',2300));
+shift.press(3,3000);assert.ok(!shift.release(3,3050,true));
+shift.press(4,4010);shift.reset();assert.ok(!shift.release(4,4020));
+const travel=run=>{
+ const s=checkpoint('frontier');
+ for(let i=0;i<45;i++)step(s,1/60,{mz:-1,run},()=>{});
+ return -51-s.z;
+};
+assert.ok(Math.abs(travel(true)/travel(false)-1.55)<.001);
+const duel=()=>{
+ const p=checkpoint('frontier');
+ p.cam=-Math.PI/2;p.yaw=0;
+ p.foes=[-1,1].map((side,i)=>({id:i+1,x:side*(i?2:1),z:p.z,cd:5,flash:0,prep:0,hp:20,aim:0}));
+ return p;
+};
+s=duel();simulate(14,{attack:true,target:1,mx:1});
+assert.equal(s.yaw,Math.PI/2);
+assert.equal(s.foes[0].hp,20);assert.ok(s.foes[1].hp<20);
+s=duel();simulate(12,{cast:true,target:1});assert.equal(s.bolas[0].angle,Math.PI/2);
+s=duel();simulate(40,{skycut:true,target:1});
+assert.equal(s.scars[0].yaw,Math.PI/2);assert.deepEqual(s.foes.map(f=>f.id),[1]);
+s=duel();simulate(40,{quake:true});assert.equal(s.scars[0].yaw,Math.PI/2);
+assert.equal(s.foes.length,0);
+s=duel();simulate(17,{war:true,attack:true});assert.equal(s.bolas.length,10);
+assert.equal(s.bolas[0].angle,Math.PI/2);
+s=duel();simulate(1,{war:true});
+for(let i=0;i<55;i++)step(s,1/60,{attack:i===0,hold:true},()=>{});
+assert.equal(s.bolas.length,0);
+simulate(40);assert.equal(s.scars[0].kind,'horizon');assert.equal(s.scars[0].yaw,Math.PI/2);
+assert.deepEqual(s.foes.map(f=>f.id),[1]);assert.equal(s.fuel,100);
+console.log('PASS tap/hold, manual melee, camera aim, overload ring and directional sweep');

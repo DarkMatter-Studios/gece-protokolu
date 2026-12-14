@@ -1,0 +1,448 @@
+﻿ROBOX V3  /  İLK ATIŞ
+Oyun metinleri  ·  Türkçe
+
+İlk kısımda açılış ve dört bölüm, devamında Robox’un tepkileri, dersler ve arayüz yazıları yer alıyor.
+Süslü parantezler oyun sırasında değişen değerleri gösterir. Bölüm başlıkları ve açıklamalar metni bulmayı kolaylaştırmak için eklendi.
+
+── Ana menü ──
+
+[Başlık]
+İlk Atış
+
+[Konum ve kimlik]
+SÖKÜM TESİSİ  /  R–04
+
+[Anlatım]
+Fabrika yıllar önce sustu. Hurdanın altında bir gövde, kopmuş bir kablo ve tek bir kıvılcım kaldı.
+
+[Kayıt yokken]
+03.17  /  GÜÇ YOK
+
+
+── Açılış ──
+
+[Sabit yazı]
+R–04  /  SÖKÜM TESİSİ
+
+[0,00–2,55 sn · Sahne yazısı]
+03.17   /   HURDA SAHASI
+
+[0,00–2,55 sn · Altyazı]
+Söküm tesisi
+
+[2,55–5,18 sn · Sahne yazısı]
+ELEKTRİK ARKI
+
+[5,18–6,36 sn · Sahne yazısı]
+MİNİ NÜKLEER REAKTÖR   /   %0
+
+[6,36–9,32 sn · Sahne yazısı]
+MİNİ NÜKLEER REAKTÖR   /   %1
+
+[6,36–9,32 sn · Altyazı]
+İlk Atış
+
+[9,32–12,80 sn · Sahne yazısı]
+R–04   /   İÇ SES
+
+[9,32–12,80 sn · Robox’un iç sesi]
+“Bir ses duyuyorum. İçimden geliyor.”
+
+
+── Bölüm 1  /  İlk Atış ──
+
+[Bölüm kaydı]
+İlk Atış  /  Hurda sahası  ·  Sol kol
+
+[Başlangıç · Robox]
+Göğsümde bir şey atıyor. Sağ kolum çalışıyor ama sol kolum kopmuş. Onu karşımdaki hurda yığınının yanında görüyorum.
+
+[İpucu veya tara()]
+Üç kez ileriGit() ekle. Işıklı halkada parçaTak() komutunu çalıştır.
+
+[Montaj sonrası]
+Sol kol takıldı
+
+[Kayıt başlığı]
+KAYIT 01 / 04 · İlk Atış
+
+[Hafıza kaydı · Robox]
+Sol kolum yerine oturdu. Avucumda yağın altına kazınmış iki harf var. R–04. Bu benim adım mı?
+
+
+── Bölüm 2  /  Kilitli Hat ──
+
+[Bölüm kaydı]
+Kilitli Hat  /  Eski trafo odası  ·  Sol bacak
+
+[Başlangıç · Robox]
+İki kolumla röleyi çevirebilirim. Kapının altından beyaz bir ışık sızıyor. Sol bacağımın vericisi o tarafta.
+
+[İpucu veya tara()]
+İki kez ileriGit(), ardından güçVer() kullan. Bir adım ilerle, kapıAç() komutunu ver. Üç adım daha at ve parçaTak() kullan.
+
+[Montaj sonrası]
+Sol bacak takıldı
+
+[Kayıt başlığı]
+KAYIT 02 / 04 · Kilitli Hat
+
+[Hafıza kaydı · Robox]
+Ayağım betona değince bir ses duydum. Birisi, “Dengeni bulana kadar elini bırakmayacağım,” diyordu.
+
+
+── Bölüm 3  /  Pres ──
+
+[Bölüm kaydı]
+Pres  /  Söküm hattı  ·  Sağ bacak
+
+[Başlangıç · Robox]
+Sağ bacağım presin arkasına sıkışmış. Önce sandığı raydan uzaklaştırmalıyım. Kırmızı ışık yanarken geçemem.
+
+[İpucu veya tara()]
+Bir adım ilerle ve iki kez it() kullan. y += 1 ile güneye in. bekle() ile presin kalkmasını bekle. Bir kare güneye ve iki kare doğuya git.
+
+[Montaj sonrası]
+Sağ bacak takıldı
+
+[Kayıt başlığı]
+KAYIT 03 / 04 · Pres
+
+[Hafıza kaydı · Robox]
+İki ayağımın altında aynı titreşim var. Bu fabrikada daha önce yürüdüm. Yolun sonunda bir ayna vardı.
+
+
+── Bölüm 4  /  Ayna ──
+
+[Bölüm kaydı]
+Ayna  /  Montaj salonu  ·  Kafa modülü
+
+[Başlangıç · Robox]
+Ayna hâlâ burada. Karşımda başı olmayan bir gövde duruyor. Son parçayı takarsam beni buraya kimin getirdiğini hatırlayabilirim.
+
+[İpucu veya tara()]
+İki kare doğuya git. Presin önünde bekle(). Alt koridora in, sağa ilerle ve y += -1 ile kuzeye çık.
+
+[Montaj sonrası]
+Hafıza geri geldi
+
+[Kayıt başlığı]
+KAYIT 04 / 04 · Ayna
+
+[Hafıza kaydı · Robox]
+Hatırlıyorum. Usta diz çökmüş, ilk adımımı bekliyordu. Elimi bıraktı. Aynada ikimizi gördüm. Bana Robox adını o vermişti.
+
+
+── Robox  /  Blok uyarıları ──
+
+[Geçersiz koordinat]
+Koordinat işlemi için -1 veya 1 kullan.
+
+[İç içe blok sınırı]
+En fazla sekiz kat iç içe blok kullanabilirsin.
+
+[Geçersiz blok]
+Bilinmeyen blok.
+
+[Bağlantısız dal]
+Bu dalı bir eğer bloğuna bağla.
+
+[Eksik sensör]
+Koşul yuvasına bir sensör yerleştir.
+
+[Eksik tekrar sayısı]
+Döngüye bir tekrar sayısı yerleştir.
+
+[Boş kontrol bloğu]
+Kontrol bloğunun içine bir komut yerleştir.
+
+[Eksik veya geçersiz adım]
+x += yuvasına -1 veya 1 bloğunu yerleştir.
+
+[Eksik veya geçersiz adım]
+y += yuvasına -1 veya 1 bloğunu yerleştir.
+
+
+── Robox  /  Hareket ve etkileşim ──
+
+[Yol kapalı]
+Yol kapalı. Burada durdum. Yönümü veya zamanlamayı değiştirelim.
+
+[Röleye uzaktan güç verme]
+Enerji rölesinin üzerinde olmalıyım.
+
+[Kapı açılamıyor]
+Önümde bir kapı ve rölede enerji olmalı.
+
+[Sandığı tutamıyor]
+İki kolum ve önümde bir sandık gerekli.
+
+[Sandığı itemiyor]
+Sandığın arkasında yer yok.
+
+[Sandığı çekemiyor]
+Arkam dolu.
+
+[Parçanın uzağında montaj]
+Sinyal burada zayıf. Parçanın üzerine gelmeliyim.
+
+[Anten onarımı]
+Anten için röleden enerji ve çıkışa bağlantı gerekiyor.
+
+
+── Reaktör ──
+
+[Yuva kalmadığında]
+Modül sınırı doldu.
+
+[Şarj beklerken]
+Şarj bekleniyor · {saniye} sn
+
+[Şarj tamamlandığında]
+Enerji hazır. Devam ediyorum.
+
+
+── Blok dersi  /  Adım 1 · Koordinat ──
+
+[Başlık]
+Adım 1 · Koordinat
+
+[Ders başı veya ipucu]
+Hareket’ten x += bloğunu ekle. Sayı’dan 1 bloğunu alıp x yuvasına bağla. x sağa, y aşağı doğru artar.
+
+[Başarı]
+Hareket bağlantısı kuruldu!
+
+
+── Blok dersi  /  Adım 2 · Sıralama ──
+
+[Başlık]
+Adım 2 · Sıralama
+
+[Ders başı veya ipucu]
+İki x += bloğu ekle. İkisinin de sayı yuvasına 1 bağla. Program sonunda x = 3 olmalı.
+
+[Başarı]
+Artık komutları sıraya koyabiliyoruz!
+
+
+── Blok dersi  /  Adım 3 · Koşul ──
+
+[Başlık]
+Adım 3 · Koşul
+
+[Ders başı veya ipucu]
+eğer bloğuna doğuBoşMu() sensörünü bağla. Gövdeye x +=, onun sayı yuvasına 1 ekle.
+
+[Başarı]
+Sensörüm karar verdi. Yol açıkken ilerledim!
+
+
+── Blok dersi  /  Adım 4 · eğer / değilse eğer / değilse ──
+
+[Başlık]
+Adım 4 · eğer / değilse eğer / değilse
+
+[Ders başı veya ipucu]
+eğer (kuzeyBoşMu()) gövdesine y += -1 koy. Altına değilse eğer (güneyBoşMu()) ekle ve gövdesinde y += 1 kur. Son değilse dalına solaDön() bağla.
+
+[Başarı]
+Kuzey kapalıydı. Güney açık olduğu için yalnızca y += 1 çalıştı!
+
+
+── Blok dersi  /  Adım 5 · Döngü ──
+
+[Başlık]
+Adım 5 · Döngü
+
+[Ders başı veya ipucu]
+tekrarla bloğunun sınırına 3 bağla. Gövdeye x += 1 kur. Döngü sonunda x = 4 olmalı.
+
+[Başarı]
+Üç adımı tek döngüye sığdırdın. Şimdi birlikte yolumuzu bulabiliriz!
+
+
+── Kod paneli ──
+
+[Durum bildirimi]
+Kaldığın yerden devam ediyorsun. Yeni bir komut ekle.
+
+[Durum bildirimi]
+Blokları yerleştirip Çalıştır düğmesine bas.
+
+[Durum bildirimi]
+Blok dersi: blokları yerleştir ve çalıştır.
+
+[Durum bildirimi]
+Önce çalışma alanına en az bir blok ekle.
+
+[Durum bildirimi]
+700 adım sınırına ulaşıldı. Döngüleri kısalt.
+
+[Durum bildirimi]
+Hedefe henüz ulaşmadı. Blokları kontrol edip tekrar dene.
+
+[Durum bildirimi]
+Konum korundu. Yeni veya değiştirdiğin komutlarla devam et.
+
+[Durum bildirimi]
+Tüm komutlar işlendi. Komut ekle veya Başa dön.
+
+[Durum bildirimi]
+Durduruldu. Konum ve işlenen komutlar korundu.
+
+[Durum bildirimi]
+Bölüm başa alındı. Blokların korundu.
+
+
+── Bakım tezgâhı ──
+
+MODÜL TESTİ
+Sökmek için seç
+Sağ kol
+Sağ bacak
+Kafa
+Sol bacak
+Sol kol
+{parça} · sökülüyor
+{parça} · takmak için seç
+{parça} · takılıyor
+{parça} · kilitlendi
+
+── Ana ekran ve kayıt ──
+
+ROBOX³
+Model yükleniyor…
+Robox modeli yüklenemedi.
+Kayıt hazır • Bölüm {bölüm}/4
+▷ Açılışı izle
+Devam et (Bölüm {bölüm})
+Yeni oyun
+Bölümler
+Ayarlar
+Atla »
+Mevcut program ve bölüm ilerlemesi sıfırlanacak.
+Vazgeç
+Baştan başla
+
+── Görev ve durum ──
+
+ROBOX
+ROBOX • {bölüm adı}
+Hedef: {parça} ({yer})
+İpucu
+Blok Dersi
+Göreve Dön
+BLOK DERSİ
+Ders {adım}/5
+Bölüm {bölüm}/4
+⚡ %{enerji} / %{kapasite}
+Modül {takılı}/{sınır}
+Sonraki Ders
+
+── Kod paneli ve araçlar ──
+
+Çalıştır
+Adımla
+Durdur
+1×
+2×
+↺ Başa dön
+{sayı} blok
+Geri al
+Yinele
+Temizle
+Blok seçip yuvaya dokun veya sürükle.
+Hareket
+İşlem
+Kontrol
+Sensör
+Sayı
++ Komut ekle
++ İçine komut ekle
++ İlk komutu ekle
+sensör?
+sayı?
+Atlandı
+Doğru
+Yanlış
+{tur} / {tekrar}
+
+── Kontrol blokları ──
+
+eğer
+değilse eğer
+değilse
+tekrarla
+
+── Komutlar ──
+
+x +=
+y +=
+ileriGit()
+geriGit()
+sağaDön()
+solaDön()
+bekle()
+tara()
+parçaTak()
+güçVer()
+kapıAç()
+it()
+çek()
+etkileş()
+antenOnar()
+
+── Sensörler ──
+
+önBoşMu()
+sağBoşMu()
+solBoşMu()
+doğuBoşMu()
+batıBoşMu()
+güneyBoşMu()
+kuzeyBoşMu()
+önKapalıMı()
+parçadaMı()
+kapıAçıkMı()
+güçVarMı()
+presAktifMi()
+sandıkVarMı()
+hedefteMi()
+
+── Bölüm seçimi ve sonuçlar ──
+
+Açık olan bölümlerden birini seçip doğrudan başlayabilirsin.
+{sıra}. {bölüm adı}
+{yer} • {parça}
+AÇIK
+KİLİTLİ
+Kapat
+Sonraki Bölüm
+Ana menü
+Onarım
+Program
+Komut
+Döngü
+Koşul
+Başarı
+
+── Ayarlar ──
+
+Ses Kanalları
+Genel Ses
+Müzik
+Blok ve Dünya Efektleri
+Arayüz Sesleri
+Bölüm Seçimini Aç
+Kaydı Sıfırla
+Tamam
+Tüm bölüm ilerlemen ve kayıtlı kodların silinecek. Emin misin?
+Evet, Sıfırla
+
+── Araç ipuçları ──
+
+Ana Menü
+Kamerayı sıfırla
+Sesi aç veya kapat
+Blokları koruyarak bölümü başa al

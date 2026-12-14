@@ -1,0 +1,20 @@
+{
+  "name": "robox-v3",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tests/engine.test.mjs && node tests/assembly.test.mjs && node tests/gait.mjs && node tests/field.test.mjs && node tests/valley.test.mjs && node tests/siege.test.mjs && node tests/regions.test.mjs && node tests/combo.test.mjs && node tests/orbit.test.mjs && node tests/sound.mjs",
+    "audit": "node tests/audit.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#110e0e">
+  <meta name="description" content="ROBOX V3 — Terk edilmiş fabrika ve görsel blok editörüyle kodlama macerası.">
+  <link rel="stylesheet" href="./offline/robox.css">
+  <script defer src="./offline/robox.js"></script>
+  <title>ROBOX V3 • İlk Atış</title>
+</head>
+<body data-screen="boot">
+  <!-- Fullscreen 3D Viewport (paused during boot/loading) -->
+  <div id="stage-3d" class="stage-3d" aria-label="3B istasyon"></div>
+
+  <main id="terminal-home" class="terminal-home">
+    <div class="console">
+      <div class="serial">SÖKÜM TESİSİ  /  R–04</div>
+      <h1>ROBOX<span>³</span></h1>
+      <h2>İlk Atış</h2>
+      <form id="student-login" autocomplete="off" novalidate>
+        <h3>Öğrenci girişi</h3>
+        <label for="student-name">Öğrenci adı</label>
+        <input id="student-name" type="text" placeholder="Adın ve soyadın" maxlength="72" required enterkeyhint="next" autocomplete="off">
+        <label for="student-number">Öğrenci numarası</label>
+        <input id="student-number" type="text" placeholder="Okul numaran" maxlength="24" inputmode="numeric" required enterkeyhint="go" autocomplete="off">
+        <label id="legacy-choice" hidden><input id="use-legacy" type="checkbox" checked> Önceki oyun kaydını kullan</label>
+        <div id="student-error" role="alert"></div>
+        <button class="term-btn" id="btn-login" type="submit" disabled>Giriş <span id="login-arrow"></span></button>
+        <small>İlerlemen bu tarayıcıda saklanır. Devam etmek için aynı numarayı kullan.</small>
+      </form>
+      <button id="test-launch" disabled>Test ekibi · Hızlı geçiş <kbd>F8</kbd></button>
+      <div id="student-menu" hidden>
+      <div class="student-id"><span id="student-display"></span><button id="switch-student">Öğrenci değiştir</button></div>
+      <p>Fabrika yıllar önce sustu. Hurdanın altında bir gövde kaldı. Kopmuş bir kablodan sıçrayan kıvılcım, göğsündeki son ışığı uyandırıyor.</p>
+      <div class="boot-info"><span id="term-link-state" role="status">Model yükleniyor…</span>
+        <button id="replay" hidden>▷ Açılışı izle</button>
+      </div>
+      <button id="btn-boot-continue" class="term-btn" hidden><span id="btn-boot-continue-label"></span><span id="icon-boot-continue"></span></button>
+      <button id="btn-boot-new" class="term-btn" disabled>Yeni oyun <span id="icon-boot-new"></span></button>
+      <div class="options">
+        <button class="term-btn" id="btn-boot-chapters"><span id="icon-boot-chapters"></span>Bölümler</button>
+        <button class="term-btn" id="btn-boot-settings"><span id="icon-boot-settings"></span>Ayarlar</button>
+      </div>
+      </div>
+    </div>
+    <section class="service" aria-label="Bakım tezgâhı">
+      <div id="model-view"></div>
+      <div class="service-label"><span>MODÜL TESTİ</span><span id="service-status" aria-live="polite">Sökmek için seç</span></div>
+      <div id="parts"></div>
+    </section>
+  </main>
+  <button id="test-switch" hidden>Test · F8</button>
+  <dialog id="test-picker" aria-labelledby="picker-title">
+    <button id="test-close" aria-label="Kapat">×</button>
+    <h2 id="picker-title">Hızlı geçiş</h2>
+    <p>Test oturumu geçicidir. Öğrenci kayıtların değişmez.</p>
+    <div id="test-scenes"></div>
+    <form id="test-wave"><label for="wave-number">Sığınak 07 · Dalga</label>
+      <input id="wave-number" type="number" inputmode="numeric" min="1" max="999" step="1" value="5" required>
+      <button>Başlat</button>
+    </form>
+    <button id="test-exit" hidden>Testten çık ve giriş ekranına dön</button>
+  </dialog>
+  <section id="opening" hidden>
+    <div class="reel">R–04  /  SÖKÜM TESİSİ</div>
+    <button id="skip-intro">Atla »</button>
+    <div class="caption" aria-live="polite"><small id="cue"></small><h2 id="line"></h2></div>
+  </section>
+  <section id="log" hidden>
+    <button id="log-close" aria-label="Kaydı kapat">×</button>
+    <strong id="log-title"></strong><p id="log-text"></p>
+  </section>
+  <aside id="assistant-root" class="assistant-wrap"></aside>
+
+  <!-- Minimal Calm Top-Right HUD -->
+  <header class="hud-top-right" aria-label="Üst kontroller">
+    <div id="reactor"><strong id="charge"></strong><span id="slots"></span></div>
+    <span id="chapter-pill" class="chapter-pill">Bölüm 1/4</span>
+    <button type="button" id="btn-home" class="icon-btn" title="Ana Menü" aria-label="Ana Menü"></button>
+    <button type="button" id="btn-cam-reset" class="icon-btn" title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"></button>
+    <button type="button" id="btn-mute" class="icon-btn" title="Sesi aç veya kapat" aria-label="Sesi aç veya kapat"></button>
+    <button type="button" id="btn-settings" class="icon-btn" title="Ayarlar" aria-label="Ayarlar"></button>
+  </header>
+
+  <!-- Orientation-Aware Coding Panel -->
+  <section id="coding-sheet" class="coding-sheet" data-layout="bottom" data-state="half" aria-label="Kodlama alanı">
+    <button type="button" id="sheet-handle" class="sheet-handle" aria-label="Kodlama panelini büyüt veya küçült">
+      <i></i>
+    </button>
+
+    <div class="sheet-transport">
+      <button type="button" id="btn-run" class="lego-btn lego-btn--success">
+        <span class="btn-icon" id="icon-run"></span>
+        <span class="btn-text">Çalıştır</span>
+      </button>
+      <button type="button" id="btn-step" class="lego-btn lego-btn--secondary">
+        <span class="btn-icon" id="icon-step"></span>
+        <span class="btn-text">Adımla</span>
+      </button>
+      <button type="button" id="btn-stop" class="lego-btn lego-btn--danger" disabled>
+        <span class="btn-icon" id="icon-stop"></span>
+        <span class="btn-text">Durdur</span>
+      </button>
+      <button type="button" id="btn-speed" class="lego-btn lego-btn--neutral">1×</button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="sheet-toolbar">
+        <div id="cat-tabs-portrait" class="cat-tabs cat-tabs--portrait" role="tablist" aria-label="Blok kategorileri"></div>
+        <div class="tool-mini">
+          <button type="button" id="btn-restart" title="Blokları koruyarak bölümü başa al">↺ Başa dön</button>
+          <span id="block-count" class="block-count">0 blok</span>
+          <button type="button" id="btn-undo" class="icon-btn-sm" title="Geri al" aria-label="Geri al"></button>
+          <button type="button" id="btn-redo" class="icon-btn-sm" title="Yinele" aria-label="Yinele"></button>
+          <button type="button" id="btn-clear" class="icon-btn-sm" title="Temizle" aria-label="Temizle"></button>
+        </div>
+      </div>
+
+      <div class="scratch-split">
+        <div class="scratch-toolbox" aria-label="Blok kutusu">
+          <div id="cat-tabs" class="cat-tabs cat-tabs--side" role="tablist" aria-label="Blok kategorileri"></div>
+          <div id="lego-palette" class="lego-palette" aria-label="Kod blok paleti"></div>
+        </div>
+
+        <div id="lego-workspace" class="lego-workspace" aria-label="Program oluşturma alanı">
+          <div id="lego-tree" class="lego-tree"></div>
+        </div>
+      </div>
+
+      <div id="sheet-feedback" class="sheet-feedback" role="status">Blok seçip yuvaya dokun veya sürükle.</div>
+    </div>
+  </section>
+
+  <dialog id="v3-modal" class="v3-modal">
+    <div id="modal-body"></div>
+  </dialog>
+
+  <div id="transition-veil" class="transition-veil" aria-hidden="true"></div>
+
+</body>
+</html>

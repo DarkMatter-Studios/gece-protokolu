@@ -1,0 +1,53 @@
+import {login} from './student.mjs';
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {createField} from '../src/field/state.js';
+import {fresh} from '../src/core/engine.js';
+const browser=await chromium.launch({...(process.platform==='win32'?{channel:'chrome'}:{}),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+ const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+ const errors=[];
+ p.on('pageerror',e=>{errors.push(e.message);console.log('error',e.stack)});
+ const out=process.env.ROBOX_SCREEN_DIR;
+ const shot=async name=>{if(out)await p.screenshot({path:out+'/'+name+'.png'});console.log(name)};
+ const key='robox.v3.expedition.1';
+ const state=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ const memory=createField();
+ const valley={...memory,phase:'valley',opened:true,seen:true,active:true,alarm:true,programs:{lock:['scan','match','unlock'],power:['read','goal','cool'],arc:['energy','dash']},z:-8.42,patrol:20};
+ await p.goto(new URL('../dist/RoboxV3.html',import.meta.url).href);
+ const seed=async data=>{
+   await p.goto('about:blank');
+   await p.goto(new URL('../dist/RoboxV3.html',import.meta.url).href);
+   await p.evaluate(([key,data,world])=>{
+     localStorage.setItem('robox.v3.state',JSON.stringify({levelIndex:3,highest:3,world,program:[]}));
+     localStorage.setItem(key,JSON.stringify(data));
+   },[key,data,{...fresh(3),done:true,x:7}]);
+   await p.reload();await login(p);await p.waitForTimeout(1400);
+   await p.waitForSelector('#field',{timeout:12000}).catch(async e=>{await shot('missing-field');throw e;});
+   console.log('stage',data.phase,(await state())?.phase,await p.locator('.f-card').allTextContents());
+   if(data.phase!=='memory')await p.tap('#field .primary',{timeout:8000}).catch(async e=>{await shot('missing-ui');throw e;});
+   await p.waitForTimeout(1500);
+ };
+ await seed({...memory,age:12,time:12});await shot('usta');
+ await seed(valley);await shot('routes');
+ await seed({...valley,z:-30.8,x:2.12,cool:true,relay:true,camp:true,link:true});
+ await p.tap('.f-use');
+ await p.waitForSelector('.program-panel');
+ const before=await state();
+ const add=k=>p.tap('#field [data-key="'+k+'"]');
+ const test=()=>p.tap('#field .primary:not([hidden])');
+ await add('add');await test();
+ await p.waitForFunction(()=>document.querySelector('.test-status').textContent.includes('80'));
+ assert.deepEqual(before,await state());
+ await add('hot');await add('cool');await test();
+ await p.waitForSelector('.passed');await shot('stable');
+ const done=await state();
+ assert.equal(done.programs.high.length,3);
+ assert.equal(done.eb,before.eb);
+ await test();
+ await p.waitForTimeout(900);await shot('passage');
+ await p.reload();await login(p);await p.waitForSelector('.f-card');
+ assert.equal((await state()).programs.high.length,3);
+ assert.deepEqual(errors,[]);
+ console.log('PASS two-scenario UI, simulation isolation, profile restore');
+}finally{await browser.close()}
