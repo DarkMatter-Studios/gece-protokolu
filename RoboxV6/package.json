@@ -1,0 +1,20 @@
+{
+  "name": "robox-v6",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tests/engine.test.mjs",
+    "audit": "node tests/audit.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "vite": "^6.0.0"
+  }
+}

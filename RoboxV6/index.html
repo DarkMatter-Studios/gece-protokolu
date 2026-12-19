@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1b24">
+  <meta name="description" content="ROBOX V6 — Little Nightmares 2 atmosferinde 3B Robox ve Lego blok kodlama macerası.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e1b24'/><rect x='6' y='10' width='20' height='14' rx='3' fill='%23cf8c2d'/><circle cx='12' cy='16' r='3' fill='%237cc8de'/><circle cx='20' cy='16' r='3' fill='%237cc8de'/></svg>">
+  <link rel="stylesheet" href="./offline/robox.css">
+  <script defer src="./offline/robox.js"></script>
+  <title>ROBOX V6 • Uzak Bağlantı Terminali</title>
+</head>
+<body data-screen="boot">
+  <!-- Fullscreen 3D Viewport (paused during boot/loading) -->
+  <div id="stage-wrap" class="stage-wrap">
+    <div id="stage-3d" class="stage-3d" aria-label="3B Little Nightmares Robox dioraması"></div>
+  </div>
+
+  <!-- First-Launch Student Onboarding Overlay -->
+  <section id="student-onboarding" class="onboarding-backdrop" hidden aria-label="Öğrenci giriş formu">
+    <form id="student-form" class="onboarding-card" novalidate>
+      <div class="onboarding-eyebrow">ROBOX • FIELD TERMINAL R–04</div>
+      <h2 class="onboarding-title">Öğrenci Girişi</h2>
+      <p class="onboarding-sub">Maceraya başlamadan önce bilgilerini gir ve bölümünü seç.</p>
+
+      <label class="onboarding-field" for="student-name">
+        <span>Ad Soyad</span>
+        <input id="student-name" name="fullName" type="text" required autocomplete="name" placeholder="Örn. Zeynep Yılmaz" maxlength="64">
+      </label>
+
+      <label class="onboarding-field" for="student-number">
+        <span>Öğrenci Numarası</span>
+        <input id="student-number" name="studentNumber" type="text" inputmode="numeric" required placeholder="Örn. 1042" maxlength="24">
+      </label>
+
+      <label class="onboarding-field" for="student-dept">
+        <span>Bölüm</span>
+        <select id="student-dept" name="department" required>
+          <option value="" disabled selected>Bölüm seç...</option>
+          <option value="Görsel Yetenek + Müzik">Görsel Yetenek + Müzik</option>
+          <option value="Görsel Yetenek + Resim">Görsel Yetenek + Resim</option>
+          <option value="Müzik">Müzik</option>
+          <option value="Resim">Resim</option>
+          <option value="Genel Yetenek">Genel Yetenek</option>
+        </select>
+      </label>
+
+      <p id="student-form-error" class="onboarding-error" hidden role="alert"></p>
+
+      <button type="submit" id="btn-student-submit" class="term-btn term-btn--primary onboarding-submit">
+        <span>Devam Et</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- V2/V3 FIELD TERMINAL R-04 Shell (Dark-Slate Moody Re-Theme) -->
+  <main id="terminal-home" class="terminal-home" aria-label="ROBOX ana menü">
+    <div id="terminal-device" class="terminal-device">
+      <div class="term-sheen" aria-hidden="true"></div>
+      <i class="term-bolt tl" aria-hidden="true"></i>
+      <i class="term-bolt tr" aria-hidden="true"></i>
+      <div class="term-speaker" aria-hidden="true"></div>
+      <div class="term-label">
+        <span>FIELD TERMINAL</span>
+        <b>R–04</b>
+      </div>
+
+      <div class="term-body">
+        <div class="term-glass" id="term-screen">
+          <!-- Boot LCD State -->
+          <div id="term-boot" class="term-lcd-pane">
+            <div class="lcd-top">
+              <span class="lcd-status"><i class="lcd-dot" aria-hidden="true"></i>ALICI HAZIR</span>
+              <span class="lcd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <h1 class="lcd-title">ROBOX</h1>
+            <div class="lcd-subtitle">UZAKTAN ONARIM PROTOKOLÜ</div>
+            <div class="lcd-canvas-wrap">
+              <canvas id="term-radar" aria-label="Radar ekranında Robox sinyali"></canvas>
+            </div>
+            <div class="lcd-foot">
+              <span id="term-link-state">Sinyal bekleniyor</span>
+              <span class="lcd-cursor" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- In-Screen Loading State -->
+          <div id="term-loading" class="term-lcd-pane term-loading-pane" hidden role="status" aria-live="polite">
+            <div class="lcd-top">
+              <span>BAĞLANTI KURULUYOR</span>
+              <b>R–04</b>
+            </div>
+            <div class="lcd-canvas-wrap">
+              <canvas id="term-mechanism" aria-hidden="true"></canvas>
+            </div>
+            <p id="term-load-status" class="lcd-load-status">Bağlantı kuruluyor...</p>
+            <div class="lcd-meter">
+              <progress id="term-load-progress" aria-label="Yükleniyor" max="100" value="0"></progress>
+              <span id="term-load-percent" aria-hidden="true">%0</span>
+            </div>
+            <div class="lcd-skip-hint">Atlamak için ekrana dokun</div>
+          </div>
+        </div>
+
+        <div class="term-hardware">
+          <button type="button" id="btn-boot-continue" class="term-btn term-btn--continue" hidden>
+            <span id="btn-boot-continue-label">Devam et</span>
+            <span class="term-btn-icon" id="icon-boot-continue"></span>
+          </button>
+          <button type="button" id="btn-boot-new" class="term-btn term-btn--primary">
+            <span>Yeni oyun</span>
+            <span class="term-btn-icon" id="icon-boot-new"></span>
+          </button>
+          <div class="term-hardware-row">
+            <button type="button" id="btn-boot-chapters" class="term-btn term-btn--secondary">
+              <span class="term-btn-icon" id="icon-boot-chapters"></span>
+              <span>Bölümler</span>
+            </button>
+            <button type="button" id="btn-boot-settings" class="term-btn term-btn--muted">
+              <span class="term-btn-icon" id="icon-boot-settings"></span>
+              <span>Ayarlar</span>
+            </button>
+            <div class="term-grille" aria-hidden="true"></div>
+          </div>
+          <div id="boot-ext-slot" class="boot-ext-slot">
+            <div id="student-badge" class="student-badge" hidden>
+              <span id="student-badge-text" class="student-badge-text"></span>
+              <button type="button" id="btn-student-edit" class="student-edit-btn">Değiştir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <i class="term-bolt bl" aria-hidden="true"></i>
+      <i class="term-bolt br" aria-hidden="true"></i>
+    </div>
+  </main>
+
+  <div id="transition-veil" class="transition-veil" aria-hidden="true"></div>
+
+  <!-- Top-Left Expressive Robox Assistant -->
+  <aside id="assistant-root" class="assistant-wrap"></aside>
+
+  <!-- Calm Dark-Slate Top-Right HUD -->
+  <header class="hud-top-right" aria-label="Üst kontroller">
+    <span id="chapter-pill" class="chapter-pill">Bölüm 1/6</span>
+    <button type="button" id="btn-home" class="icon-btn" title="Ana Menü" aria-label="Ana Menü"></button>
+    <button type="button" id="btn-cam-reset" class="icon-btn" title="Kamerayı sıfırla" aria-label="Kamerayı sıfırla"></button>
+    <button type="button" id="btn-mute" class="icon-btn" title="Sesi aç veya kapat" aria-label="Sesi aç veya kapat"></button>
+    <button type="button" id="btn-settings" class="icon-btn" title="Ayarlar" aria-label="Ayarlar"></button>
+  </header>
+
+  <!-- Orientation-Aware V3 Scratch-Style Lego Coding Panel -->
+  <section id="coding-sheet" class="coding-sheet" data-layout="bottom" data-state="half" aria-label="Kodlama alanı">
+    <button type="button" id="sheet-handle" class="sheet-handle" aria-label="Kodlama panelini büyüt veya küçült">
+      <i></i>
+    </button>
+
+    <div class="sheet-transport">
+      <button type="button" id="btn-run" class="lego-btn lego-btn--success">
+        <span class="btn-icon" id="icon-run"></span>
+        <span class="btn-text">Çalıştır</span>
+      </button>
+      <button type="button" id="btn-step" class="lego-btn lego-btn--secondary">
+        <span class="btn-icon" id="icon-step"></span>
+        <span class="btn-text">Adımla</span>
+      </button>
+      <button type="button" id="btn-stop" class="lego-btn lego-btn--danger" disabled>
+        <span class="btn-icon" id="icon-stop"></span>
+        <span class="btn-text">Durdur</span>
+      </button>
+      <button type="button" id="btn-speed" class="lego-btn lego-btn--neutral">1×</button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="sheet-toolbar">
+        <div id="cat-tabs-portrait" class="cat-tabs cat-tabs--portrait" role="tablist" aria-label="Blok kategorileri"></div>
+        <div class="tool-mini">
+          <span id="block-count" class="block-count">0 blok</span>
+          <button type="button" id="btn-undo" class="icon-btn-sm" title="Geri al" aria-label="Geri al"></button>
+          <button type="button" id="btn-redo" class="icon-btn-sm" title="Yinele" aria-label="Yinele"></button>
+          <button type="button" id="btn-clear" class="icon-btn-sm" title="Temizle" aria-label="Temizle"></button>
+        </div>
+      </div>
+
+      <div class="scratch-split">
+        <div id="scratch-toolbox" class="scratch-toolbox" aria-label="Blok kutusu">
+          <div id="cat-tabs" class="cat-tabs cat-tabs--side" role="tablist" aria-label="Blok kategorileri"></div>
+          <div id="lego-palette" class="lego-palette" aria-label="Kod blok paleti"></div>
+          <div class="toolbox-delete-overlay" aria-hidden="true">Silmek için bırak</div>
+        </div>
+
+        <div id="lego-workspace" class="lego-workspace" aria-label="Program oluşturma alanı">
+          <div id="step-rule-banner" class="step-rule-banner" hidden>Her adımda bu kural tekrar uygulanır</div>
+          <div id="lego-tree" class="lego-tree"></div>
+        </div>
+      </div>
+
+      <div id="sheet-feedback" class="sheet-feedback" role="status">Blokları sağdaki çalışma alanına sürükle veya dokun.</div>
+    </div>
+  </section>
+
+  <dialog id="v3-modal" class="v3-modal">
+    <div id="modal-body"></div>
+  </dialog>
+</body>
+</html>

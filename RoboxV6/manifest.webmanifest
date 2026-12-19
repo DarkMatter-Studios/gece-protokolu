@@ -1,0 +1,11 @@
+{
+  "id": "./",
+  "name": "ROBOX V3",
+  "short_name": "ROBOX V3",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dceef8",
+  "theme_color": "#f59e0b"
+}
