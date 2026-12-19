@@ -26,17 +26,41 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Prepare Robox V7
-        working-directory: RoboxV7
+        shell: bash
         run: |
-          set -eu
-          for file in index.html offline/robox.js offline/robox.css manifest.webmanifest RoboxV7.html; do
-            test -s "$file"
-          done
-          mkdir -p ../_site/offline
-          cp index.html manifest.webmanifest RoboxV7.html ../_site/
-          cp offline/robox.js offline/robox.css ../_site/offline/
-          cp -R public/assets ../_site/
-          sed -i -E 's/ROBOX V[3-6]/ROBOX V7/g' ../_site/{index.html,manifest.webmanifest,RoboxV7.html,offline/robox.js}
+          set -euo pipefail
+
+          SOURCE="RoboxV7"
+          TARGET="_site"
+
+          if [ ! -d "$SOURCE" ]; then
+            echo "::error::RoboxV7 directory not found."
+            exit 1
+          fi
+
+          echo "Robox V7 source files:"
+          find "$SOURCE" -maxdepth 3 -type f
+
+          mkdir -p "$TARGET"
+          cp -a "$SOURCE/." "$TARGET/"
+
+          if [ -d "$SOURCE/public/assets" ]; then
+            mkdir -p "$TARGET/assets"
+            cp -a "$SOURCE/public/assets/." "$TARGET/assets/"
+          fi
+
+          if [ ! -s "$TARGET/index.html" ]; then
+            if [ -s "$TARGET/RoboxV7.html" ]; then
+              cp "$TARGET/RoboxV7.html" "$TARGET/index.html"
+            else
+              echo "::error::No valid entry HTML file found."
+              exit 1
+            fi
+          fi
+
+          touch "$TARGET/.nojekyll"
+
+          echo "Robox V7 prepared successfully."
 
       - name: Upload Robox V7
         uses: actions/upload-pages-artifact@v4
