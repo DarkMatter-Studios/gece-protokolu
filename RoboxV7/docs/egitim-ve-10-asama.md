@@ -9,7 +9,7 @@ RoboxV7, 13–15 yaş için bir algoritma oyunudur. Öğrenci gezgin Lina'nın y
 3. **Akış** sekmesindeki dallara eylemleri yerleştir. Bir dal diğerinin altında aynı hizaya bağlanır. Girintili eylemler o dalın içindedir. Boş yuvaya dokunarak ekleme yerini seçebilirsin.
 4. **Koşul** sekmesi açıldığında soldan sağa iki değer arasına bir karşılaştırma işareti koy. Dolu bir yuvaya başka bir parçayı bırakabilir veya yuvaya, ardından yeni parçaya dokunabilirsin.
 5. **Adım adım** ile çalışacak dalı tahmin et ve denetle. **Devam et** kalan komutları çalıştırır. **Sıfırla** Lina'yı bölüm başına döndürür ve programı korur. Çöp kutusu programı temizler. Geri al oku son düzenlemeyi geri getirir.
-6. Program alanını genişletmek için yukarı oka bas. Sağ üstteki tam ekran düğmesi bütün arayüzü saklar. Çalışan program haritada devam eder. Editöre dönmek için haritaya dokun.
+6. Program alanını genişletmek için yukarı oka bas. Sağ üstteki tam ekran düğmesi haritayı ve editörü birlikte büyütür. Sol üstteki çarpı ile çıkabilirsin. Normal görünümde yalnızca haritayı görmek için haritaya iki kez dokun. Tek dokunuşla editöre dön.
 7. Geçide ulaşınca Lina sonraki bölüme yürür. Sol üstteki bölüm listesinden açılmış bir bölümü tekrar oynayabilirsin.
 
 ## Öğretim sırası
@@ -30,4 +30,6 @@ RoboxV7, 13–15 yaş için bir algoritma oyunudur. Öğrenci gezgin Lina'nın y
 **Isı** öndeki taşın değeridir. Sayı yazmayan taşlarda 5 kabul edilir. Isıt ve Soğut eylemleri ısıyı 5 yapar ve Lina yerinde kalır. **Çanta** toplanan kristal sayısını tutar. `>` büyüktür, `<` küçüktür, `==` eşittir anlamındadır. Bir zincirde ilk doğru dal çalışır. Hiçbir koşul doğru değilse ve `else` varsa o çalışır.
 
 Öğretmen için örnek çözümler [motor testinde](../tests/engine.cjs) yer alır. Oyun, öğrencinin blok dizisini bu cevaplarla karşılaştırmaz. Programı adım adım yürütür, yol üzerindeki durumu ve görevde istenen dalların kullanılıp kullanılmadığını kontrol eder.
+
+
 

@@ -17,8 +17,7 @@
     completed = 0,
     phase = 'ready',
     version = 0;
-  let manual = false,
-    enteredFullscreen = false;
+
 
   try {
     const saved = JSON.parse(localStorage.getItem(key) || '{}');
@@ -157,7 +156,7 @@
 
     if (token !== version) return;
     if (index === LEVELS.length - 1) {
-      leaveMap();
+      body.classList.remove('map-only');
       mode('finished');
       notify('');
       const el = panel(
@@ -229,28 +228,31 @@
     }
     advance();
   }
-  function leaveMap() {
-    body.classList.remove('map-only');
-    canvas.removeAttribute('tabindex');
-    if (enteredFullscreen && document.fullscreenElement) document.exitFullscreen()?.catch(() => {});
-    enteredFullscreen = false;
-    if (manual) $('btn-fullscreen').focus();
-    manual = false;
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement;
   }
-  async function enterMap() {
-    manual = true;
-    body.classList.add('map-only');
-    canvas.tabIndex = 0;
-    canvas.focus();
-    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-      try {
-        await document.documentElement.requestFullscreen();
-        enteredFullscreen = true;
-        if (!manual) return leaveMap();
-        if (screen.orientation?.lock) await screen.orientation.lock('landscape');
-      } catch {
-        /* Edge-to-edge canvas also works without the browser API. */
+  function syncFullscreen() {
+    const active = !!fullscreenElement();
+    $('btn-fullscreen').hidden = active;
+    $('exit-fullscreen').hidden = !active;
+    body.classList.remove('map-only');
+    scene.resize();
+  }
+  async function toggleFullscreen() {
+    const root = document.documentElement;
+    try {
+      if (fullscreenElement()) {
+        await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        return;
       }
+      const request = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (!request) return notify('Bu tarayıcı tam ekranı desteklemiyor.');
+      await request.call(root);
+      try {
+        if (fullscreenElement()) await screen.orientation?.lock?.('landscape');
+      } catch { /* Orientation lock is optional. */ }
+    } catch {
+      notify('Tarayıcı tam ekran değişikliğine izin vermedi.');
     }
   }
   function rotate() {
@@ -293,19 +295,32 @@
   $('close').onclick = () => modal.close();
   $('btn-editor').onclick = () => enlarge(!body.classList.contains('expand-editor'));
   $('btn-hint').onclick = () => panel('İpucu · ' + level.title, level.hint);
-  $('btn-fullscreen').onclick = enterMap;
+  $('btn-fullscreen').onclick = toggleFullscreen;
+  $('exit-fullscreen').onclick = toggleFullscreen;
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  document.addEventListener('webkitfullscreenchange', syncFullscreen);
+  // A separate double tap offers an unobstructed map without changing fullscreen.
+  let lastTap = -Infinity;
+  canvas.style.touchAction = 'manipulation';
   canvas.onclick = () => {
-    if (manual) leaveMap();
+    if (fullscreenElement()) return;
+    const now = performance.now();
+    if (body.classList.contains('map-only')) {
+      body.classList.remove('map-only');
+      lastTap = -Infinity;
+    } else if (now - lastTap < 350) {
+      body.classList.add('map-only');
+      lastTap = -Infinity;
+    } else lastTap = now;
   };
-  document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement && manual) leaveMap();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (manual && ['Escape', 'Enter', ' '].includes(e.key)) leaveMap();
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') body.classList.remove('map-only');
   });
   $('rotate').oncancel = e => e.preventDefault();
   matchMedia('(orientation: portrait)').addEventListener('change', rotate);
   rotate();
 })(window.Robox);
+
+
 
 

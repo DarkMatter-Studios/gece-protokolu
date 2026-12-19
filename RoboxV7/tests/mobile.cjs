@@ -53,9 +53,13 @@ const { solutions } = require('./engine.cjs');
     await tap('#btn-hint');
     await tap('#close');
     await tap('#btn-fullscreen');
-    await p.waitForTimeout(120);
-    assert.equal(await p.locator('#hud').isVisible(), false);
-    await screenshot('map');
+    await p.waitForFunction(() => !!document.fullscreenElement);
+    for (const sel of ['#hud','#mission','#code-panel','#code-workspace','#block-palette','#btn-run']) {
+      assert(await p.locator(sel).isVisible(),sel);
+    }
+    await p.locator('#exit-fullscreen').waitFor();
+    await screenshot('fullscreen');
+    await p.locator('canvas').dblclick();
     await tap('canvas');
     assert(await p.locator('#code-panel').isVisible());
     await drag(pal('move_forward'), '.drop-zone.empty');
@@ -101,6 +105,14 @@ const { solutions } = require('./engine.cjs');
     }
     assert(moves > 5);
     await level(2);
+    assert(await p.evaluate(() => !!document.fullscreenElement));
+    await tap('#exit-fullscreen');
+    await p.waitForFunction(() => !document.fullscreenElement);
+    await p.locator('canvas').dblclick();
+    assert(!(await p.locator('#code-panel').isVisible()));
+    await tap('canvas');
+    assert(await p.locator('#code-panel').isVisible());
+    console.log('Fullscreen edit, run, exit and separate map view OK');
     console.log('Transition', last);
     await drag(pal('jump_over'), '.body .empty');
     assert.equal((await program())[1].body[0].type, 'jump_over');
@@ -171,4 +183,6 @@ const { solutions } = require('./engine.cjs');
     await b.close();
   }
 })();
+
+
 

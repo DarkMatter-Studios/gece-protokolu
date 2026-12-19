@@ -874,3 +874,5 @@ body.expand-editor #code-panel {grid-row:1/3}
 .piece.tested {outline:2px solid #ffce72;outline-offset:-2px}
 .piece.tested.passed {outline-color:#7af4b4}
 
+#exit-fullscreen:not([hidden]) { flex:none; margin-right:8px; color:var(--text) }
+#exit-fullscreen:not([hidden]) + #level-select { margin-right:auto }

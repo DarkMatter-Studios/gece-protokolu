@@ -34,21 +34,21 @@ const out = 'docs/onizleme/';
     await p.locator('[data-tab="2"]').tap();
     await p.evaluate(() => (document.querySelector('#code-workspace').scrollTop = 73));
     await shot('kosul');
-    await p.locator('#btn-fullscreen').tap();
+    await p.locator('canvas').dblclick();
     await shot('buz-koprusu');
     await p.locator('canvas').tap();
     await p.evaluate(() => localStorage.removeItem('robox_v7_orman'));
     await p.reload();
     await p.setViewportSize({ width: 708, height: 326 });
     await p.evaluate((s) => Robox.BlockWorkspace.setProgram(s), solutions[0]);
-    await p.locator('#btn-fullscreen').tap();
+    await p.locator('canvas').dblclick();
     await shot('harita');
     const winter = process.argv.includes('--winter');
     if (winter) {
       await p.locator('canvas').tap();
       await p.evaluate(() => localStorage.setItem('robox_v7_orman', '{"completed":4}'));
       await p.reload();
-      await p.locator('#btn-fullscreen').tap();
+      await p.locator('canvas').dblclick();
     }
     if (winter || process.argv.includes('--video')) {
       const type = await p.evaluate(() => {
@@ -107,3 +107,4 @@ const out = 'docs/onizleme/';
     await b.close();
   }
 })();
+
