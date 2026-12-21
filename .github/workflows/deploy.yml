@@ -1,4 +1,4 @@
-name: Deploy Robox V7
+name: Deploy Robox V10
 
 on:
   push:
@@ -25,44 +25,30 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Prepare Robox V7
+      - name: Prepare Robox V10
         shell: bash
         run: |
           set -euo pipefail
 
-          SOURCE="RoboxV7"
+          SOURCE="RoboxV10"
           TARGET="_site"
 
           if [ ! -d "$SOURCE" ]; then
-            echo "::error::RoboxV7 directory not found."
+            echo "::error::RoboxV10 directory not found."
             exit 1
           fi
 
-          echo "Robox V7 source files:"
-          find "$SOURCE" -maxdepth 3 -type f
-
           mkdir -p "$TARGET"
-          cp -a "$SOURCE/." "$TARGET/"
-
-          if [ -d "$SOURCE/public/assets" ]; then
-            mkdir -p "$TARGET/assets"
-            cp -a "$SOURCE/public/assets/." "$TARGET/assets/"
-          fi
-
-          if [ ! -s "$TARGET/index.html" ]; then
-            if [ -s "$TARGET/RoboxV7.html" ]; then
-              cp "$TARGET/RoboxV7.html" "$TARGET/index.html"
-            else
-              echo "::error::No valid entry HTML file found."
-              exit 1
-            fi
-          fi
+          cp "$SOURCE/index.html" "$TARGET/"
+          cp -a "$SOURCE/css" "$TARGET/"
+          cp -a "$SOURCE/js" "$TARGET/"
+          cp -a "$SOURCE/assets" "$TARGET/"
 
           touch "$TARGET/.nojekyll"
 
-          echo "Robox V7 prepared successfully."
+          echo "Robox V10 prepared successfully."
 
-      - name: Upload Robox V7
+      - name: Upload Robox V10
         uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages
