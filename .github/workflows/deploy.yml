@@ -1,4 +1,4 @@
-name: Deploy Robox V10
+name: Deploy Robox V11
 
 on:
   push:
@@ -25,16 +25,16 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Prepare Robox V10
+      - name: Prepare Robox V11
         shell: bash
         run: |
           set -euo pipefail
 
-          SOURCE="RoboxV10"
+          SOURCE="RoboxV11"
           TARGET="_site"
 
           if [ ! -d "$SOURCE" ]; then
-            echo "::error::RoboxV10 directory not found."
+            echo "::error::RoboxV11 directory not found."
             exit 1
           fi
 
@@ -46,9 +46,9 @@ jobs:
 
           touch "$TARGET/.nojekyll"
 
-          echo "Robox V10 prepared successfully."
+          echo "Robox V11 prepared successfully."
 
-      - name: Upload Robox V10
+      - name: Upload Robox V11
         uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages
