@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#171421" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Robox · Kızıl Orman</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="app-shell">
+      <section id="game-panel" aria-label="Oyun haritası">
+        <canvas id="game-canvas" aria-label="Lina’nın orman yolu"></canvas>
+        <header id="hud">
+          <button id="exit-fullscreen" class="frame square" title="Tam ekrandan çık" aria-label="Tam ekrandan çık" hidden><i data-icon="close"></i></button>
+          <button id="level-select" class="frame" aria-label="Bölümler" aria-haspopup="dialog">
+            <i data-icon="flag"></i><span id="level-no"></span><span id="level-title"></span
+            ><i data-icon="down"></i>
+          </button>
+          <div class="row">
+            <button
+              id="btn-mission-restore"
+              class="frame square"
+              title="Görevi ve ipucunu göster"
+              aria-label="Görevi ve ipucunu göster"
+              hidden
+            >
+              <i data-icon="bulb"></i>
+            </button>
+            <button
+              id="btn-sound"
+              class="frame square"
+              title="Ses efektleri"
+              aria-label="Ses efektleri"
+              aria-pressed="true"
+            >
+              <i data-icon="sound"></i>
+            </button>
+            <button
+              id="btn-fullscreen"
+              class="frame square"
+              title="Oyunu tam ekran yap"
+              aria-label="Oyunu tam ekran yap" aria-pressed="false"
+            >
+              <i data-icon="expand"></i>
+            </button>
+            <button
+              id="btn-student-logout"
+              class="frame square"
+              title="Hesap değiştir / Çıkış"
+              aria-label="Hesap değiştir"
+              hidden
+            >
+              <i data-icon="logout"></i>
+            </button>
+          </div>
+        </header>
+        <div id="student-badge" hidden></div>
+        <div id="inventory" hidden></div>
+        <div id="toast" hidden role="status"></div>
+      </section>
+      <div id="mission">
+        <button
+          id="btn-mission-hide"
+          class="mission-dock-btn"
+          title="Görev ve ipucunu gizle"
+          aria-label="Görev ve ipucunu gizle"
+        >
+          <i data-icon="chevLeft"></i>
+        </button>
+        <strong><i data-icon="target"></i>Görev</strong>
+        <span id="mission-text"></span>
+        <button id="btn-hint" class="pixel" hidden><i data-icon="bulb"></i><span>İpucu</span></button>
+      </div>
+      <section id="code-panel" aria-label="Kod editörü">
+        <section id="library">
+          <div class="bar">
+            <h2><i data-icon="blocks"></i>Bloklar</h2>
+          </div>
+          <div id="block-palette"></div>
+        </section>
+        <section id="desk">
+          <div class="bar">
+            <h2><i data-icon="code"></i>Programım</h2>
+            <div class="row tools">
+              <button id="btn-zoom-reset" class="zoom-pill" title="Kod yakınlaştırmasını sıfırla" aria-label="Yakınlaştırma sıfırla">100%</button>
+              <button id="btn-undo" title="Geri al" aria-label="Geri al"><i data-icon="undo"></i></button>
+              <button id="btn-clear-code" title="Programı temizle" aria-label="Programı temizle">
+                <i data-icon="trash"></i>
+              </button>
+              <button
+                id="btn-editor"
+                title="Editörü büyüt veya küçült"
+                aria-label="Editörü büyüt veya küçült"
+                aria-pressed="false"
+              >
+                <i data-icon="up"></i>
+              </button>
+            </div>
+          </div>
+          <div id="code-workspace" aria-label="Program akışı"></div>
+        </section>
+        <section id="controls">
+          <button class="pixel run" id="btn-run"><i data-icon="play"></i>Çalıştır</button>
+          <button class="pixel" id="btn-step"><i data-icon="step"></i>Adım adım</button>
+          <button class="pixel" id="btn-reset"><i data-icon="reset"></i>Sıfırla</button>
+          <div id="progress"><span id="block-count"></span><span id="step-counter"></span></div>
+        </section>
+      </section>
+    </main>
+    <dialog id="sheet" aria-labelledby="sheet-title">
+      <div class="bar">
+        <h2 id="sheet-title"></h2>
+        <button id="close" title="Kapat" aria-label="Kapat"><i data-icon="close"></i></button>
+      </div>
+      <div id="sheet-body"></div>
+    </dialog>
+    <dialog id="rotate">
+      <h2>Telefonu yatay çevir</h2>
+      <p>Haritayı ve programını birlikte görmek için cihazını yan tut.</p>
+    </dialog>
+
+    <!-- Versiyon 1: 90 Saniyelik Piksel-Art Eğitim Animasyonu -->
+    <section id="intro-overlay" aria-label="Robox Eğitim Animasyonu" hidden>
+      <div class="intro-shell">
+        <header class="intro-top">
+          <div class="intro-top-left">
+            <span class="auth-kicker">ROBOX V11 · V1</span>
+            <span id="intro-scene-badge" class="intro-badge">SAHNE 1 / 6</span>
+          </div>
+          <div class="intro-top-right">
+            <button id="btn-intro-music" type="button" class="intro-ctrl-btn" aria-pressed="true" title="Animasyon müziğini aç/kapat">
+              🔊 Müzik
+            </button>
+            <span id="intro-timer" class="intro-timer">0:00 / 1:30</span>
+            <button id="btn-intro-skip" type="button" class="pixel intro-skip-btn">
+              <span>Atla ⏭</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="intro-main">
+          <div class="intro-stage">
+            <canvas id="intro-canvas" aria-label="Eğitim animasyonu sahnesi"></canvas>
+          </div>
+          <aside class="intro-panel">
+            <div class="intro-head-group">
+              <h2 id="intro-title">Kızıl Ormana Hoş Geldin</h2>
+              <small id="intro-subtitle" class="intro-subtitle"></small>
+            </div>
+            <div id="intro-code" class="intro-code"></div>
+            <p id="intro-desc" class="intro-desc"></p>
+            <div id="intro-summary-chips" class="intro-chips" hidden>
+              <span>if</span>
+              <span>else</span>
+              <span>else if</span>
+              <span>for / Tekrarla</span>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="intro-foot">
+          <div id="intro-progress" class="intro-progress" aria-label="Animasyon ilerlemesi"></div>
+          <div class="intro-controls">
+            <button id="btn-intro-prev" type="button" class="intro-ctrl-btn">◀ Önceki</button>
+            <button id="btn-intro-pause" type="button" class="intro-ctrl-btn">⏸ Duraklat</button>
+            <button id="btn-intro-next" type="button" class="intro-ctrl-btn primary">Sonraki ▶</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Pixel Art Öğrenci & Öğretmen Giriş Paneli -->
+    <section id="auth-overlay" aria-label="Giriş Ekranı" hidden>
+      <canvas id="auth-bg-canvas" aria-hidden="true"></canvas>
+      <div class="auth-backdrop"></div>
+      <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-heading">
+        <div class="auth-emblem">
+          <canvas id="auth-hero-canvas" width="44" height="52" aria-hidden="true"></canvas>
+        </div>
+        <div class="auth-title-wrap">
+          <span class="auth-kicker">ROBOX V11</span>
+          <h1 id="auth-heading">KIZIL ORMAN</h1>
+          <p class="auth-sub">Maceraya başlamak için bilgilerini gir</p>
+        </div>
+        <div class="auth-versions" role="group" aria-label="Sürüm seçimi">
+          <button type="button" class="auth-version-btn" data-version="v1" aria-pressed="true">
+            <span>Versiyon 1</span>
+          </button>
+          <button type="button" class="auth-version-btn" data-version="v2" aria-pressed="false">
+            <span>Versiyon 2</span>
+          </button>
+        </div>
+        <form id="student-login-form" class="auth-form" autocomplete="off">
+          <div id="device-remember-box" class="device-remember" hidden>
+            <div class="device-remember-info">
+              <small>Bu cihazdaki son kayıt:</small>
+              <b id="device-remember-name"></b>
+            </div>
+            <button type="button" id="btn-device-continue" class="pixel device-continue-btn">
+              <i data-icon="play"></i><span>Devam Et</span>
+            </button>
+          </div>
+          <div class="auth-grid-2">
+            <label class="auth-field">
+              <span>Ad Soyad</span>
+              <input id="input-full-name" type="text" maxlength="60" placeholder="Örn: Zeynep Kaya" required />
+            </label>
+            <label class="auth-field">
+              <span>Okul Adı</span>
+              <input id="input-school-name" type="text" maxlength="80" placeholder="Örn: Atatürk Ortaokulu" required />
+            </label>
+          </div>
+          <div class="auth-grid-2">
+            <label class="auth-field">
+              <span>Sınıf</span>
+              <input
+                id="input-grade"
+                type="text"
+                list="grade-suggestions"
+                maxlength="30"
+                placeholder="Örn: 6. Sınıf"
+                required
+              />
+              <datalist id="grade-suggestions">
+                <option value="5. Sınıf"></option>
+                <option value="6. Sınıf"></option>
+                <option value="7. Sınıf"></option>
+                <option value="8. Sınıf"></option>
+                <option value="9. Sınıf"></option>
+                <option value="10. Sınıf"></option>
+                <option value="11. Sınıf"></option>
+                <option value="12. Sınıf"></option>
+              </datalist>
+            </label>
+            <label class="auth-field">
+              <span>Bölüm</span>
+              <select id="input-department" required>
+                <option value="" disabled selected>Seçiniz…</option>
+                <option value="Genel Yetenek">Genel Yetenek</option>
+                <option value="Resim">Resim</option>
+                <option value="Müzik">Müzik</option>
+                <option value="Genel Yetenek + Resim">Genel Yetenek + Resim</option>
+                <option value="Genel Yetenek + Müzik">Genel Yetenek + Müzik</option>
+              </select>
+            </label>
+          </div>
+          <p id="student-login-error" class="auth-error" hidden></p>
+          <button type="submit" class="pixel auth-submit">
+            <i data-icon="play"></i><span>Maceraya Başla</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Öğretmen (Admin) Excel Rapor Paneli -->
+    <section id="admin-overlay" aria-label="Öğretmen Excel Rapor Paneli" hidden>
+      <div class="admin-shell">
+        <header class="admin-header">
+          <div class="admin-title">
+            <i data-icon="table"></i>
+            <div class="admin-title-text">
+              <h2>Öğrenci Raporları</h2>
+              <small id="admin-source-info">Kayıtlar yükleniyor…</small>
+            </div>
+          </div>
+          <div class="row admin-actions">
+            <input id="admin-search" type="search" class="admin-input" placeholder="Ad, no, sınıf, bölüm ara…" />
+            <button id="btn-firebase-config" class="pixel admin-btn fb-btn" title="Firebase Realtime Database bağlantısı">
+              <span>Firebase</span>
+            </button>
+            <button id="btn-admin-refresh" class="pixel admin-btn">
+              <i data-icon="reset"></i><span>Yenile</span>
+            </button>
+            <button id="btn-admin-download" class="pixel admin-btn download">
+              <i data-icon="download"></i><span>Excel (.xlsx)</span>
+            </button>
+            <button id="btn-admin-logout" class="pixel admin-btn danger">
+              <i data-icon="logout"></i><span>Çıkış</span>
+            </button>
+          </div>
+        </header>
+        <div id="firebase-bar" class="firebase-bar" hidden>
+          <label>
+            <span>Firebase Realtime DB URL:</span>
+            <input
+              id="input-firebase-url"
+              type="url"
+              placeholder="https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app"
+            />
+          </label>
+          <button id="btn-firebase-save" type="button" class="pixel admin-btn download">Kaydet &amp; Çek</button>
+          <button id="btn-firebase-close" type="button" class="pixel admin-btn">Kapat</button>
+        </div>
+        <div class="admin-stats" id="admin-stats"></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th class="col-student">Ad Soyad</th>
+                <th class="col-no">Okul Adı</th>
+                <th class="col-meta">Sınıf</th>
+                <th class="col-meta">Bölüm</th>
+                <th class="col-summary">İlerleme</th>
+                <th class="col-summary">Süre</th>
+                <th class="col-summary">Hata</th>
+                <th class="col-security">Güvenlik</th>
+                <th class="col-lvl">B1</th>
+                <th class="col-lvl">B2</th>
+                <th class="col-lvl">B3</th>
+                <th class="col-lvl">B4</th>
+                <th class="col-lvl">B5</th>
+                <th class="col-lvl">B6</th>
+                <th class="col-lvl">B7</th>
+                <th class="col-lvl">B8</th>
+                <th class="col-lvl">B9</th>
+                <th class="col-lvl">B10</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody"></tbody>
+          </table>
+          <div id="admin-empty" class="admin-empty" hidden>Henüz kayıtlı öğrenci verisi bulunmuyor.</div>
+        </div>
+      </div>
+
+      <!-- Özel Öğrenci & Bölüm Kod/Hata İnceleme Paneli -->
+      <div id="detail-modal" class="detail-modal" hidden>
+        <div class="detail-backdrop" id="detail-backdrop"></div>
+        <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-student-name">
+          <header class="detail-header">
+            <div>
+              <h3 id="detail-student-name">Öğrenci Detayı</h3>
+              <small id="detail-student-meta"></small>
+            </div>
+            <button id="btn-detail-close" class="pixel admin-btn danger" type="button">
+              <i data-icon="close"></i><span>Kapat</span>
+            </button>
+          </header>
+          <div id="detail-level-tabs" class="detail-level-tabs"></div>
+          <div id="detail-body" class="detail-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/pixelArt.js"></script>
+    <script src="js/landscape.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/blocks.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="js/block-guide.js"></script>
+    <script src="js/finale.js"></script>
+    <script src="js/tracker.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dev-kit.js"></script>
+  </body>
+</html>
+
+

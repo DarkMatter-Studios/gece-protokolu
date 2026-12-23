@@ -1,0 +1,12 @@
+{
+  "name": "robox-v10",
+  "version": "10.0.0",
+  "private": true,
+  "description": "RoboxV10 Kızıl Orman - Öğrenci takip, cihaz güvenliği, Firebase ve 2 sayfalı Excel rapor sunucusu",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}
